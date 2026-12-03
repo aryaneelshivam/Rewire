@@ -72,7 +72,8 @@ export default function App({ demo = false }) {
   const lastSent = useRef([]);           // the videos last sent, put back in the box if the analysis fails
   const [sentCount, setSentCount] = useState(1);
   const [uploadAgain, setUploadAgain] = useState(false);
-  const [started, setStarted] = useState(false);       // past the 'what do you want to analyse?' screen
+  // Past the 'what do you want to analyse?' screen. The demo never shows it: it only opens its finished analysis.
+  const [started, setStarted] = useState(demo);
   const [results, setResults] = useState(null);        // what the player and timeline show
   const [chatOpen, setChatOpen] = useState(false);     // the conversation popover, over the results   // in a chat, the person asked for the upload box back
 
@@ -217,7 +218,7 @@ export default function App({ demo = false }) {
 
   /** Sends the files in the upload box for analysis. */
   const analyse = async () => {
-    if (busy || !files.length) return;
+    if (demo || busy || !files.length) return;
     setNotice(null);
     if (files.some(f => f.seconds > MAX_SECONDS)) { setNotice(`${kind.nouns[0].toUpperCase()}${kind.nouns.slice(1)} can be up to 3 minutes long.`); return; }
     const sent = files;
@@ -239,6 +240,7 @@ export default function App({ demo = false }) {
   };
 
   const attach = async list => {
+    if (demo) return;   // the demo shows a finished analysis; it never starts one
     const usable = [...list].filter(f => mediumOf(f));
     if (!usable.length) return;
     // One kind per analysis: whatever is already in the box, or else the first file added.
@@ -255,7 +257,7 @@ export default function App({ demo = false }) {
   const unattach = i => setFiles(f => { URL.revokeObjectURL(f[i].url); return f.filter((_, j) => j !== i); });
 
   const newChat = () => {
-    if (busy) return;
+    if (demo || busy) return;
     clearTimeout(polling.current);
     setMessages([GREETING]); setInsights(null); setRunId(null); if (!wide) setMenu(false); setNotice(null); setUploadAgain(false); setResults(null); setChatOpen(false); setStarted(false);
   };
@@ -281,7 +283,7 @@ export default function App({ demo = false }) {
   };
 
   const sample = async () => {
-    if (busy) return;
+    if (demo || busy) return;
     setStarted(true);
     add({ id: uid(), role: 'user', text: 'Show me the sample' }, { id: uid(), role: 'bot', kind: 'typing' });
     setBusy(true); setSentCount(0);
@@ -299,7 +301,7 @@ export default function App({ demo = false }) {
   }, [demo]);
 
   // The box at the bottom: an upload box until there's a result to talk about, then a chat box.
-  const mode = !insights || uploadAgain ? 'upload' : 'chat';
+  const mode = demo || (insights && !uploadAgain) ? 'chat' : 'upload';
   // With a keyboard and mouse, the chat box takes focus as it appears; on touch that would pop the keyboard up.
   useEffect(() => {
     if (mode === 'chat' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => textRef.current?.focus(), 380);
@@ -336,12 +338,12 @@ export default function App({ demo = false }) {
       )}
       {notice && <p className="notice" role="status">{notice}<button onClick={() => setNotice(null)} aria-label="Dismiss"><X size={14} /></button></p>}
       <Crossfade active={mode}>
-        <UploadBox
+        {!demo && <UploadBox
           key="upload"
           files={files} kind={kind} busy={busy} sentCount={sentCount} viewers={viewers} setViewers={setViewers} credits={credits}
           onPick={() => picker.current?.click()} onDropFiles={list => attach(list)} onRemove={unattach}
           onAnalyse={analyse} onBack={insights ? () => setUploadAgain(false) : null}
-        />
+        />}
         <form key="chat" className="composer" onSubmit={e => { e.preventDefault(); send(); }}>
           <textarea
             ref={textRef}
@@ -354,9 +356,11 @@ export default function App({ demo = false }) {
             onFocus={() => setChatOpen(true)}
           />
           <div className="composer-row">
-            <button type="button" className="new-video" onClick={() => setUploadAgain(true)} disabled={busy}>
-              <kind.Icon size={16} aria-hidden="true" />New {medium === 'audio' ? 'audio' : 'video'}
-            </button>
+            {!demo && (
+              <button type="button" className="new-video" onClick={() => setUploadAgain(true)} disabled={busy}>
+                <kind.Icon size={16} aria-hidden="true" />New {medium === 'audio' ? 'audio' : 'video'}
+              </button>
+            )}
             {results && !wide && (
               <button type="button" className="new-video" onClick={() => setChatOpen(o => !o)} aria-expanded={chatOpen}>
                 <MessageCircle size={16} aria-hidden="true" />{chatOpen ? 'Hide chat' : 'Chat'}
@@ -366,20 +370,20 @@ export default function App({ demo = false }) {
           </div>
         </form>
       </Crossfade>
-      <input ref={picker} type="file" accept={kind.accept} multiple hidden onChange={e => { attach(e.target.files); e.target.value = ''; }} />
+      {!demo && <input ref={picker} type="file" accept={kind.accept} multiple hidden onChange={e => { attach(e.target.files); e.target.value = ''; }} />}
     </div>
   );
 
   return (
     <div className="app" data-results={!!results || undefined} data-history={menu || undefined} data-ai={(sideChat && chatOpen) || undefined}
-      onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); if (!busy) { attach(e.dataTransfer.files); setUploadAgain(true); if (sideChat) setChatOpen(true); } }}>
+      onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); if (!busy && !demo) { attach(e.dataTransfer.files); setUploadAgain(true); if (sideChat) setChatOpen(true); } }}>
       <aside className="side" data-open={menu || undefined} inert={!menu} aria-label="Your analyses">
         <div className="side-inner">
           <div className="side-head">
             <span className="brand"><Mascot mood={mood} size={26} />rewire</span>
             <button className="icon-btn" onClick={() => setMenu(false)} aria-label="Close sidebar"><X size={18} /></button>
           </div>
-          <button className="new-chat" onClick={newChat} disabled={busy}><Plus size={16} />New chat</button>
+          {!demo && <button className="new-chat" onClick={newChat} disabled={busy}><Plus size={16} />New chat</button>}
           <p className="side-label">Recent</p>
           <nav className="side-list">
             {offline && <p className="side-empty">Can’t reach Rewire. Is the backend running?</p>}
@@ -392,7 +396,7 @@ export default function App({ demo = false }) {
             ))}
           </nav>
           <SideFooter credits={credits} runs={runs} onHow={() => { setStarted(true); ask('how'); if (!wide) setMenu(false); }}
-            onSample={() => { sample(); if (!wide) setMenu(false); }} busy={busy} />
+            onSample={demo ? null : () => { sample(); if (!wide) setMenu(false); }} busy={busy} demo={demo} />
         </div>
       </aside>
       {menu && !wide && <div className="scrim" onClick={() => setMenu(false)} />}
@@ -419,7 +423,7 @@ export default function App({ demo = false }) {
           )}
           {sideChat && (
             <>
-              {!chatOpen && (
+              {!chatOpen && !demo && (
                 <button className="head-btn" onClick={() => { setUploadAgain(true); setChatOpen(true); }} disabled={busy}>
                   <kind.Icon size={16} aria-hidden="true" />New {medium === 'audio' ? 'audio' : 'video'}
                 </button>
@@ -429,7 +433,7 @@ export default function App({ demo = false }) {
               </button>
             </>
           )}
-          {!sideChat && <button className="icon-btn" onClick={newChat} aria-label="New chat" disabled={busy}><Plus size={20} /></button>}
+          {!sideChat && !demo && <button className="icon-btn" onClick={newChat} aria-label="New chat" disabled={busy}><Plus size={20} /></button>}
           <AccountMenu credits={credits} />
         </header>
         <ShareDialog open={sharing} onOpenChange={setSharing} ins={insights} />
@@ -437,7 +441,7 @@ export default function App({ demo = false }) {
         {results ? (
           <div className="results-scroll">
             <ResultsView key={results.key} overview={results.overview} media={results.media} winner={results.winner}
-              runKey={results.key} ins={insights} onNewVideo={() => { setUploadAgain(true); setChatOpen(true); }} />
+              runKey={results.key} ins={insights} onNewVideo={demo ? undefined : () => { setUploadAgain(true); setChatOpen(true); }} />
           </div>
         ) : thread}
 
@@ -466,7 +470,7 @@ export default function App({ demo = false }) {
  * The bottom of the history sidebar: what's in the history, the credits left and how they're charged, help, and who
  * is signed in (with sign out). Without sign-in it says this is a local workspace.
  */
-function SideFooter({ credits, runs, onHow, onSample, busy }) {
+function SideFooter({ credits, runs, onHow, onSample, busy, demo }) {
   const account = useContext(AccountContext);
   const compares = runs.filter(r => r.mode === 'compare').length;
   const enforced = credits?.enforced;
@@ -490,7 +494,7 @@ function SideFooter({ credits, runs, onHow, onSample, busy }) {
       )}
       <div className="side-links">
         <button type="button" onClick={onHow}><HelpCircle size={15} aria-hidden="true" />How Rewire works</button>
-        <button type="button" onClick={onSample} disabled={busy}><PlayCircle size={15} aria-hidden="true" />Try the sample</button>
+        {onSample && <button type="button" onClick={onSample} disabled={busy}><PlayCircle size={15} aria-hidden="true" />Try the sample</button>}
       </div>
       {account ? (
         <div className="side-account">
@@ -504,7 +508,7 @@ function SideFooter({ credits, runs, onHow, onSample, busy }) {
           <button type="button" className="icon-btn" onClick={account.signOut} aria-label="Sign out" title="Sign out"><LogOut size={17} /></button>
         </div>
       ) : null}
-      <p className="side-fine side-legal">{account ? 'Private beta. Your uploads and results are private to your account.' : 'Local workspace: sign-in is off, so everything here stays on this computer.'}</p>
+      <p className="side-fine side-legal">{demo ? 'Demo: a finished analysis to explore. Sign in to analyse your own.' : account ? 'Private beta. Your uploads and results are private to your account.' : 'Local workspace: sign-in is off, so everything here stays on this computer.'}</p>
     </footer>
   );
 }
@@ -661,6 +665,7 @@ function Crossfade({ active, children }) {
   return (
     <div className="swap" style={height == null ? undefined : { height }}>
       {React.Children.map(children, child => {
+        if (!child) return null;   // a layer left out (the demo has no upload box)
         const on = child.key?.replace(/^\.\$/, '') === active || child.key === active;
         const key = child.key?.replace(/^\.\$/, '');
         return (
