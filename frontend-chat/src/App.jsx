@@ -38,7 +38,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const GREETING = { id: 'hello', role: 'bot', kind: 'hello' };
 
 
-export default function App() {
+export default function App({ demo = false }) {
   // One look: Aura. The shared dashboard components get Arc's light theme and a matching accent.
   const theme = 'aura';
   const [messages, setMessages] = useState([GREETING]);
@@ -291,6 +291,13 @@ export default function App() {
 
   const cancel = jobId => api.cancelJob(jobId).catch(() => {});
 
+  // The demo opens its saved analysis straight away, as if picked from the history.
+  useEffect(() => {
+    if (!demo) return;
+    api.fetchRuns().then(r => r.runs?.[0] && openPast(r.runs[0])).catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [demo]);
+
   // The box at the bottom: an upload box until there's a result to talk about, then a chat box.
   const mode = !insights || uploadAgain ? 'upload' : 'chat';
   // With a keyboard and mouse, the chat box takes focus as it appears; on touch that would pop the keyboard up.
@@ -398,6 +405,12 @@ export default function App() {
         <header className="chat-head">
           <button className="icon-btn" onClick={() => setMenu(o => !o)} aria-label={menu ? 'Close sidebar' : 'Open sidebar'} aria-expanded={menu}><Menu size={20} /></button>
           <span className="chat-title">{insights?.title || 'New chat'}</span>
+          {demo && (
+            <span className="demo-tag">
+              <span className="demo-badge">Demo</span>
+              <a className="head-btn demo-signin" href="/">Sign in</a>
+            </span>
+          )}
           {results && insights && (
             <span className="head-tools">
               <button className="head-btn" onClick={() => setSharing(true)} aria-label="Share the result"><Share2 size={16} aria-hidden="true" /><span>Share</span></button>

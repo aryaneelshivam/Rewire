@@ -809,3 +809,18 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .assistant-caret { display: inline-block; width: 7px; height: 15px; margin-top: 4px; border-radius: 2px; background: currentColor; opacity: .55; animation: caret-blink 1s steps(2, start) infinite; }
 @keyframes caret-blink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .assistant-caret { animation: none; } }
+
+/* ── The demo: a way in for people without an account, and how the demo says what it is ── */
+.chat-auth-demo {
+  display: grid; justify-items: center; gap: 2px; margin-top: 14px; padding: 10px 22px; border-radius: 99px;
+  background: rgb(255 255 255 / .72); border: 1px solid rgb(19 19 18 / .1); box-shadow: var(--c-shadow);
+  color: var(--c-text); text-decoration: none; text-align: center;
+}
+.chat-auth-demo span { font-weight: 700; font-size: 15px; }
+.chat-auth-demo small { font-size: 12px; color: var(--c-text-2); }
+.chat-auth-demo:hover { background: #fff; }
+.chat-auth-demo:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
+.demo-tag { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.demo-badge { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--c-text); color: #fff; }
+.demo-signin { text-decoration: none; }
+@media (max-width: 520px) { .demo-signin { display: none; } }

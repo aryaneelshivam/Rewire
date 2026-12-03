@@ -28,7 +28,29 @@ async function request(path, options = {}) {
   return res;
 }
 
-const call = async (path, options) => (await request(path, options)).json();
+// The demo: one finished analysis, saved as a static file (public/demo-media), opened without signing in. Reads are
+// answered from it; anything that would start work or spend credits is declined. The backend is never called.
+let demo = null;
+const DEMO_ONLY = 'This is a demo of a finished analysis. Sign in to analyse your own.';
+export const isDemo = () => !!demo;
+export async function startDemo() {
+  const res = await fetch('/demo-media/analysis.json');
+  if (!res.ok) throw new Error(`The demo couldn’t load (${res.status}).`);
+  demo = await res.json();
+  return demo;
+}
+function demoAnswer(path, options = {}) {
+  const read = {
+    '/status': demo.status, '/runs': { runs: demo.runs }, '/credits': null, '/chat': { enabled: false },
+    '/score': demo.score, '/engagement': demo.engagement, '/ab-summary': demo.ab, '/overview': demo.overview,
+    '/timeseries': demo.timeseries,
+  };
+  if (!options.method && path in read) return read[path];
+  if (options.method === 'POST' && path === `/runs/${demo.status.run.id}/open`) return { status: 'success' };
+  throw Object.assign(new Error(DEMO_ONLY), { status: 403 });
+}
+
+const call = async (path, options) => (demo ? demoAnswer(path, options) : (await request(path, options)).json());
 
 /** Whether the assistant (open-ended questions, answered from the analysis data) is set up on the server. */
 export const chatStatus = () => call('/chat');
@@ -76,7 +98,7 @@ export async function askAssistant(messages, onText, signal) {
 
 const post = (path, body) => call(path, { method: 'POST', body });
 
-export const mediaUrl = path => (path ? `${API_ORIGIN}${path}` : null);
+export const mediaUrl = path => (!path ? null : path.startsWith('/demo-media/') ? path : `${API_ORIGIN}${path}`);
 
 export const fetchStatus = () => call('/status');
 /** The person's credits: { enforced, balance, seconds_per_credit, usage }. */
