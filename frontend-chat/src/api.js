@@ -141,3 +141,11 @@ export async function joinWaitlist(entry) {
     throw Object.assign(new Error('I couldn’t reach Rewire just now. Check your connection and try again.'), { status: 0 });
   }
 }
+
+/** Admins only: everyone on the pilot waitlist ({ count, entries }). */
+export const fetchWaitlist = () => call('/admin/waitlist');
+/** Admins only: the waitlist as a CSV file (a Blob), fetched with the session token so it can be saved. */
+export async function waitlistCsv() {
+  if (demo) throw Object.assign(new Error(DEMO_ONLY), { status: 403 });
+  return (await request('/admin/waitlist?format=csv')).blob();
+}

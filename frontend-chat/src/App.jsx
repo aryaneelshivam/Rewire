@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, Menu, Plus, X, Square, Check, Loader2, UploadCloud, MessageCircle, Coins, HelpCircle, PlayCircle, LogOut, Share2, FileText, Compass } from 'lucide-react';
+import { ArrowUp, Menu, Plus, X, Square, Check, Loader2, UploadCloud, MessageCircle, Coins, HelpCircle, PlayCircle, LogOut, Share2, FileText, Compass, ClipboardList } from 'lucide-react';
 import { AccountContext } from '@/lib/auth-config';
 import AudiencePicker from './AudiencePicker';
 import * as api from './api';
@@ -15,6 +15,7 @@ import ShareDialog from './ShareDialog';
 import { openReport } from './report';
 import Markdown from './Markdown';
 import Tour from './Tour';
+import WaitlistAdmin from './WaitlistAdmin';
 import { TOUR_STEPS } from './tourSteps';
 import { MEDIA, mediumOf, mediaLength } from './medium';
 
@@ -306,6 +307,7 @@ export default function App({ demo = false }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
   const [touring, setTouring] = useState(false);
+  const [waitlistOpen, setWaitlistOpen] = useState(false);   // admins: the pilot waitlist
   const tourReady = demo && !!results && !!insights;
   useEffect(() => {
     if (!tourReady || store.get('rewire-demo:toured', false)) return undefined;
@@ -410,7 +412,8 @@ export default function App({ demo = false }) {
             ))}
           </nav>
           <SideFooter credits={credits} runs={runs} onHow={() => { setStarted(true); ask('how'); if (!wide) setMenu(false); }}
-            onSample={demo ? null : () => { sample(); if (!wide) setMenu(false); }} busy={busy} demo={demo} />
+            onSample={demo ? null : () => { sample(); if (!wide) setMenu(false); }} busy={busy} demo={demo}
+            onWaitlist={credits?.admin && !demo ? () => { setWaitlistOpen(true); if (!wide) setMenu(false); } : null} />
         </div>
       </aside>
       {menu && !wide && <div className="scrim" onClick={() => setMenu(false)} />}
@@ -418,7 +421,7 @@ export default function App({ demo = false }) {
       <main className="chat" data-start={onStart || undefined}>
         {onStart ? (
           <StartScreen onStart={k => { setPicked(k); setStarted(true); }} onMenu={() => setMenu(o => !o)}
-            onHelp={() => { setStarted(true); ask('how'); }} account={<AccountMenu credits={credits} className="acct-orb" />} />
+            onHelp={() => { setStarted(true); ask('how'); }} account={<AccountMenu credits={credits} className="acct-orb" onWaitlist={() => setWaitlistOpen(true)} />} />
         ) : (<>
         <header className="chat-head">
           <button className="icon-btn" onClick={() => setMenu(o => !o)} aria-label={menu ? 'Close sidebar' : 'Open sidebar'} aria-expanded={menu}><Menu size={20} /></button>
@@ -451,7 +454,7 @@ export default function App({ demo = false }) {
             </>
           )}
           {!sideChat && !demo && <button className="icon-btn" onClick={newChat} aria-label="New chat" disabled={busy}><Plus size={20} /></button>}
-          <AccountMenu credits={credits} />
+          <AccountMenu credits={credits} onWaitlist={() => setWaitlistOpen(true)} />
         </header>
         <ShareDialog open={sharing} onOpenChange={setSharing} ins={insights} />
 
@@ -479,6 +482,7 @@ export default function App({ demo = false }) {
           </div>
         </aside>
       )}
+      {waitlistOpen && <WaitlistAdmin open={waitlistOpen} onOpenChange={setWaitlistOpen} />}
       {touring && <Tour steps={TOUR_STEPS} ctx={{ wide, setChat: setChatOpen, setMenu }} onClose={endTour} />}
     </div>
   );
@@ -488,7 +492,7 @@ export default function App({ demo = false }) {
  * The bottom of the history sidebar: what's in the history, the credits left and how they're charged, help, and who
  * is signed in (with sign out). Without sign-in it says this is a local workspace.
  */
-function SideFooter({ credits, runs, onHow, onSample, busy, demo }) {
+function SideFooter({ credits, runs, onHow, onSample, busy, demo, onWaitlist }) {
   const account = useContext(AccountContext);
   const compares = runs.filter(r => r.mode === 'compare').length;
   const enforced = credits?.enforced;
@@ -513,6 +517,7 @@ function SideFooter({ credits, runs, onHow, onSample, busy, demo }) {
       <div className="side-links">
         <button type="button" onClick={onHow}><HelpCircle size={15} aria-hidden="true" />How Rewire works</button>
         {onSample && <button type="button" onClick={onSample} disabled={busy}><PlayCircle size={15} aria-hidden="true" />Try the sample</button>}
+        {onWaitlist && <button type="button" onClick={onWaitlist}><ClipboardList size={15} aria-hidden="true" />Pilot waitlist</button>}
       </div>
       {account ? (
         <div className="side-account">

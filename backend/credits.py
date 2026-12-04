@@ -138,7 +138,7 @@ def summary(user: str | None = None, email: str | None = None) -> dict:
     user = user or auth.current_user()
     if not enforced():
         return {"enforced": False, "balance": None, "seconds_per_credit": SECONDS_PER_CREDIT,
-                "viewer_surcharge": VIEWER_SURCHARGE, "admin": False}
+                "viewer_surcharge": VIEWER_SURCHARGE, "admin": is_admin(user)}
     with _lock:
         ledger = _read(user)
         fresh = not _path(user).exists()

@@ -1,16 +1,18 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Popover } from '@base-ui/react/popover';
-import { LogOut, Coins } from 'lucide-react';
+import { LogOut, Coins, ClipboardList } from 'lucide-react';
 import { AccountContext } from '@/lib/auth-config';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /**
  * The signed-in person and their credits: a pill with their avatar and balance, opening a card with who they are,
- * what's left, what they've used it on, and sign out. Nothing shows when sign-in is off.
+ * what's left, what they've used it on, and sign out. Admins also get the pilot waitlist (onWaitlist). Nothing shows
+ * when sign-in is off.
  */
-export default function AccountMenu({ credits, className = '' }) {
+export default function AccountMenu({ credits, className = '', onWaitlist }) {
   const account = useContext(AccountContext);
+  const [open, setOpen] = useState(false);
   if (!account) return null;
   const initial = (account.name || account.email || '?').trim().charAt(0).toUpperCase();
   const enforced = credits?.enforced;
@@ -23,7 +25,7 @@ export default function AccountMenu({ credits, className = '' }) {
     : <span className="acct-avatar" aria-hidden="true">{initial}</span>;
 
   return (
-    <Popover.Root>
+    <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger className={`acct-pill ${className}`} data-low={low || undefined}
         aria-label={`Your account${enforced ? `, ${plural(balance, 'credit', 'credits')} left` : ''}`}>
         {avatar}
@@ -59,6 +61,11 @@ export default function AccountMenu({ credits, className = '' }) {
               <p className="acct-note">Credits aren’t counted on this server.</p>
             ) : (
               <p className="acct-note">Loading your credits…</p>
+            )}
+            {credits?.admin && onWaitlist && (
+              <button type="button" className="acct-signout acct-admin" onClick={() => { setOpen(false); onWaitlist(); }}>
+                <ClipboardList size={15} aria-hidden="true" />Pilot waitlist
+              </button>
             )}
             <button type="button" className="acct-signout" onClick={account.signOut}><LogOut size={15} aria-hidden="true" />Sign out</button>
           </Popover.Popup>
