@@ -30,6 +30,11 @@ export default function Landing() {
 
   return (
     <div className="land">
+      <aside className="land-announce" aria-label="Announcement">
+        <span className="land-announce-dot" aria-hidden="true" />
+        <span>Private beta · now inviting pilot testers</span>
+        <button type="button" className="land-announce-link" onClick={join}>Join the waitlist<ArrowRight size={14} aria-hidden="true" /></button>
+      </aside>
       <header className="land-nav">
         <a className="land-brand" href="/" aria-label="Rewire home"><Mascot mood="idle" size={28} />rewire</a>
         <nav className="land-links" aria-label="Rewire">
@@ -43,7 +48,6 @@ export default function Landing() {
       <main>
         <section className="land-hero" aria-labelledby="land-title">
           <div className="land-pitch">
-            <p className="land-pill"><span aria-hidden="true" />Private beta · now inviting pilot testers</p>
             <h1 id="land-title">Know how your ad lands before it goes live.</h1>
             <p className="land-lede">
               Rewire plays your video or audio ad to a simulated audience and shows, second by second, where attention

@@ -859,6 +859,12 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 /* ── The landing page (signed out): pitch, pilot waitlist, demo, and sign-in for invited people ── */
 .land { min-height: 100dvh; display: flex; flex-direction: column; color: var(--c-text); }
 .land a { color: inherit; }
+/* The announcement bar: one line across the top, above the sticky nav (it scrolls away with the page). */
+.land-announce { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 16px;
+  background: var(--c-text); color: #fff; font-size: 13.5px; font-weight: 500; text-align: center; }
+.land-announce-dot { width: 8px; height: 8px; border-radius: 50%; background: #7fd8c6; box-shadow: 0 0 0 4px rgb(127 216 198 / .25); }
+.land-announce-link { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.land-announce-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 .land-nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 14px clamp(16px, 4vw, 40px);
   background: rgb(250 247 242 / .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgb(19 19 18 / .06); }
 :root[data-perf="lite"] .land-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(250 247 242 / .96); }
@@ -878,9 +884,6 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 
 .land-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center;
   max-width: 1180px; margin: 0 auto; padding: clamp(36px, 7vw, 88px) clamp(16px, 4vw, 40px) clamp(40px, 6vw, 72px); }
-.land-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border-radius: 99px; background: rgb(255 255 255 / .7);
-  border: 1px solid rgb(19 19 18 / .08); font-size: 13px; font-weight: 600; color: var(--c-text-2); }
-.land-pill span { width: 8px; height: 8px; border-radius: 50%; background: var(--c-series-B); box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-series-B) 22%, transparent); }
 .land-hero h1 { margin: 0; font: var(--c-display-weight) clamp(40px, 6.2vw, 72px)/1 var(--c-font-display); letter-spacing: var(--c-display-spacing); text-wrap: balance; }
 .land-lede { margin: 20px 0 0; max-width: 560px; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.55; color: var(--c-text-2); }
 .land-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -972,3 +975,5 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .wl-done { display: grid; gap: 16px; }
 .wl-done p { margin: 0; color: var(--c-text-2); }
 .wl-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+/* Phones: the nav's own Join button sits right under the bar, so the bar keeps to one line. */
+@media (max-width: 520px) { .land-announce-link { display: none; } }
