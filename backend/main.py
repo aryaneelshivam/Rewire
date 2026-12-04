@@ -20,7 +20,7 @@ import joblib
 import numpy as np
 from fastapi import Body, FastAPI, Form, HTTPException, Query, Request, UploadFile, File
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from pydantic import BaseModel
@@ -28,6 +28,7 @@ from pydantic import BaseModel
 import auth
 import credits
 import assistant
+import waitlist
 from pipeline import JobManager
 from score import rewire_score
 import runs
@@ -201,6 +202,8 @@ async def authenticate(request, call_next):
     path = request.url.path
     if not auth.ENABLED or request.method == "OPTIONS" or not path.startswith("/api/") or path.startswith("/api/media/"):
         return await call_next(request)
+    if path == "/api/waitlist" and request.method == "POST":   # signing up for the pilot needs no account
+        return await call_next(request)
     header = request.headers.get("authorization", "")
     token = header[7:].strip() if header.lower().startswith("bearer ") else ""
     if not token:
@@ -320,6 +323,53 @@ def admin_list_credits():
     if not credits.is_admin():
         raise HTTPException(status_code=403, detail="Only Rewire admins can see this.")
     return {"testers": credits.everyone(), "grant": credits.GRANT, "seconds_per_credit": credits.SECONDS_PER_CREDIT}
+
+
+# ---------------------------------------------------------------------------
+# The pilot waitlist: anyone can sign up from the landing page; only admins can read it.
+# ---------------------------------------------------------------------------
+class WaitlistRequest(BaseModel):
+    email: str
+    name: str = ""
+    company: str = ""
+    role: str = ""
+    media: str = ""
+    note: str = ""
+    website: str = ""        # a field people never see: anything in it means a bot filled the form
+
+
+@app.post("/api/waitlist")
+def join_waitlist(req: WaitlistRequest):
+    """Adds someone to the pilot waitlist (no sign-in needed). Signing up twice updates the first entry."""
+    if req.website:
+        return {"status": "ok"}      # quietly ignored
+    try:
+        new = waitlist.add(req.email, req.name, req.company, req.role, req.media, req.note)
+    except waitlist.Invalid as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except RuntimeError as e:
+        raise HTTPException(status_code=429, detail=str(e))
+    return {"status": "ok", "new": new}
+
+
+@app.get("/api/admin/waitlist")
+def admin_waitlist(format: str = Query("json")):
+    """Admins only: everyone on the pilot waitlist, oldest first. ?format=csv downloads it as a spreadsheet."""
+    if not credits.is_admin():
+        raise HTTPException(status_code=403, detail="Only Rewire admins can see this.")
+    entries = waitlist.everyone()
+    if format != "csv":
+        return {"count": len(entries), "entries": entries}
+    import csv
+    import io
+    out = io.StringIO()
+    cols = ["joined", "email", "name", "company", "role", "media", "note"]
+    writer = csv.DictWriter(out, fieldnames=cols, extrasaction="ignore")
+    writer.writeheader()
+    for e in entries:
+        writer.writerow({**e, "joined": time.strftime("%Y-%m-%d %H:%M", time.gmtime(e.get("joined", 0)))})
+    return Response(out.getvalue(), media_type="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="rewire-waitlist.csv"'})
 
 
 # ---------------------------------------------------------------------------

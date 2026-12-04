@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ClerkProvider, HandleSSOCallback, useAuth, useClerk, useUser } from '@clerk/react';
-import SignInScreen from '@/auth/SignInScreen';
 import { AccountContext, AUTH_ENABLED, CLERK_KEY, finishNavigation } from '@/lib/auth-config';
 import { setAccountEmail, setTokenGetter, startDemo } from './api';
 import Peek from './Peek';
 import App from './App';
+import Landing from './Landing';
 
 /**
  * Sign-in, shared with the dashboard: the same Clerk app, the same invite-only email-code flow (the dashboard's
@@ -39,18 +39,10 @@ function SsoCallback() {
   );
 }
 
+/** Signed out: the landing page, with the pilot waitlist, the demo and sign-in for people already invited. */
 function SignIn() {
   useAura();
-  return (
-    <div className="chat-auth">
-      <Peek state="idle" size={120} />
-      <div className="chat-auth-card"><SignInScreen /></div>
-      <a className="chat-auth-demo" href="/demo">
-        <span>View demo</span>
-        <small>A finished analysis, no sign-in needed</small>
-      </a>
-    </div>
-  );
+  return <Landing />;
 }
 
 /** /demo: a finished analysis anyone can open, without signing in (api.js answers from a saved copy). */

@@ -811,15 +811,6 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 @media (prefers-reduced-motion: reduce) { .assistant-caret { animation: none; } }
 
 /* ── The demo: a way in for people without an account, and how the demo says what it is ── */
-.chat-auth-demo {
-  display: grid; justify-items: center; gap: 2px; margin-top: 14px; padding: 10px 22px; border-radius: 99px;
-  background: rgb(255 255 255 / .72); border: 1px solid rgb(19 19 18 / .1); box-shadow: var(--c-shadow);
-  color: var(--c-text); text-decoration: none; text-align: center;
-}
-.chat-auth-demo span { font-weight: 700; font-size: 15px; }
-.chat-auth-demo small { font-size: 12px; color: var(--c-text-2); }
-.chat-auth-demo:hover { background: #fff; }
-.chat-auth-demo:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
 .demo-tag { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 .demo-badge { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--c-text); color: #fff; }
 .demo-signin { text-decoration: none; }
@@ -864,3 +855,120 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .tour-btn.primary { background: var(--c-text); border-color: var(--c-text); color: #fff; }
 .tour-btn.primary:hover { background: color-mix(in oklab, var(--c-text) 85%, white); }
 @media (prefers-reduced-motion: reduce) { .tour-card, .tour-progress span { transition: none; animation: none; } }
+
+/* ── The landing page (signed out): pitch, pilot waitlist, demo, and sign-in for invited people ── */
+.land { min-height: 100dvh; display: flex; flex-direction: column; color: var(--c-text); }
+.land a { color: inherit; }
+.land-nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 14px clamp(16px, 4vw, 40px);
+  background: rgb(250 247 242 / .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgb(19 19 18 / .06); }
+:root[data-perf="lite"] .land-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(250 247 242 / .96); }
+.land-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 19px/1 var(--c-font-display); letter-spacing: -0.02em; text-decoration: none; }
+.land-links { display: flex; gap: 18px; margin-left: auto; font-size: 14.5px; font-weight: 500; }
+.land-links a, .land-link-btn { text-decoration: none; color: var(--c-text-2); }
+.land-links a:hover, .land-link-btn:hover { color: var(--c-text); }
+.land-link-btn { all: unset; cursor: pointer; color: var(--c-text-2); }
+.land-link-btn:focus-visible, .land-btn:focus-visible, .land-links a:focus-visible { outline: 2px solid var(--c-text); outline-offset: 3px; border-radius: 6px; }
+.land-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 99px; cursor: pointer;
+  border: 1px solid rgb(19 19 18 / .14); background: rgb(255 255 255 / .78); color: var(--c-text); font: 600 16px/1 var(--c-font); text-decoration: none; white-space: nowrap;
+  transition: transform .15s, background .15s, box-shadow .15s; }
+.land-btn:hover { background: #fff; transform: translateY(-1px); }
+.land-btn.primary { background: var(--c-text); border-color: var(--c-text); color: #fff; box-shadow: 0 10px 24px -12px rgb(19 19 18 / .6); }
+.land-btn.primary:hover { background: color-mix(in oklab, var(--c-text) 85%, white); }
+.land-btn.small { height: 38px; padding: 0 16px; font-size: 14px; }
+
+.land-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center;
+  max-width: 1180px; margin: 0 auto; padding: clamp(36px, 7vw, 88px) clamp(16px, 4vw, 40px) clamp(40px, 6vw, 72px); }
+.land-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border-radius: 99px; background: rgb(255 255 255 / .7);
+  border: 1px solid rgb(19 19 18 / .08); font-size: 13px; font-weight: 600; color: var(--c-text-2); }
+.land-pill span { width: 8px; height: 8px; border-radius: 50%; background: var(--c-series-B); box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-series-B) 22%, transparent); }
+.land-hero h1 { margin: 0; font: var(--c-display-weight) clamp(40px, 6.2vw, 72px)/1 var(--c-font-display); letter-spacing: var(--c-display-spacing); text-wrap: balance; }
+.land-lede { margin: 20px 0 0; max-width: 560px; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.55; color: var(--c-text-2); }
+.land-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.land-note { margin: 14px 0 0; font-size: 13.5px; color: var(--c-text-2); }
+.land-side { display: grid; justify-items: center; gap: 6px; scroll-margin-top: 90px; }
+.land-peek { margin-bottom: -6px; }
+/* The sign-in card's own "ask the team for access" line is replaced by the waitlist, just under it. */
+.land-side .auth-foot { display: none; }
+.land-side-foot { margin: 10px 0 0; font-size: 14px; color: var(--c-text-2); }
+.land-link-btn.strong { color: var(--c-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.land-side-label { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c-text-2); }
+
+.land-section { max-width: 1180px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 40px); scroll-margin-top: 70px; }
+.land-section h2, .land-pilot h2 { margin: 0 0 22px; font: var(--c-display-weight) clamp(28px, 3.6vw, 40px)/1.05 var(--c-font-display); letter-spacing: var(--c-display-spacing); }
+.land-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.land-card { position: relative; padding: 22px 20px 20px; border-radius: 22px; background: rgb(255 255 255 / .72); border: 1px solid rgb(19 19 18 / .07); box-shadow: 0 18px 40px -30px rgb(80 50 20 / .5); }
+.land-card h3, .land-feature h3 { margin: 12px 0 6px; font: 650 17px/1.25 var(--c-font); }
+.land-card p, .land-feature p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--c-text-2); }
+.land-step-num { position: absolute; top: 18px; right: 20px; font: 600 40px/1 var(--c-font-display); color: rgb(19 19 18 / .1); }
+.land-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #fff; color: var(--c-series-A); border: 1px solid rgb(19 19 18 / .06); }
+.land-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.land-feature { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 18px; background: rgb(255 255 255 / .55); border: 1px solid rgb(19 19 18 / .06); }
+.land-feature h3 { margin-top: 2px; font-size: 15.5px; }
+.land-feature p { font-size: 14px; }
+
+.land-pilot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; max-width: 1100px; width: calc(100% - 32px); box-sizing: border-box;
+  margin: clamp(16px, 4vw, 40px) auto clamp(40px, 6vw, 64px); padding: clamp(22px, 3vw, 32px); border-radius: 28px; background: #fff;
+  box-shadow: 0 2px 6px -2px rgb(19 19 18 / .08), 0 30px 60px -30px rgb(80 50 20 / .4); }
+.land-pilot h2 { margin-bottom: 8px; }
+.land-pilot p { margin: 0; color: var(--c-text-2); line-height: 1.55; }
+.land-foot { margin-top: auto; padding: 22px clamp(16px, 4vw, 40px) 30px; border-top: 1px solid rgb(19 19 18 / .07); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  font-size: 13px; color: var(--c-text-2); }
+.land-foot p { margin: 0; max-width: 640px; }
+.land-foot-links { display: flex; align-items: baseline; gap: 16px; }
+.land-foot-links a, .land-foot-links .land-link-btn { font: inherit; line-height: 1.5; }
+.land-foot-links a { text-decoration: none; }
+
+@media (max-width: 900px) {
+  .land-hero { grid-template-columns: 1fr; }
+  .land-steps, .land-features { grid-template-columns: 1fr; }
+  .land-pilot { grid-template-columns: 1fr; justify-items: start; }
+  .land-pilot .land-btn { width: 100%; }
+}
+@media (min-width: 640px) and (max-width: 900px) { .land-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .land-links { display: none; }
+  .land-nav .land-btn { margin-left: auto; }
+  .land-ctas .land-btn { flex: 1 1 100%; }
+}
+
+/* The waitlist form */
+.wl-dialog { position: fixed; z-index: 71; left: 50%; top: 50%; translate: -50% -50%; width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  display: grid; gap: 16px; padding: 18px 20px 20px; box-sizing: border-box; border-radius: 26px; background: #fff; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45); outline: 0;
+  transition: opacity .2s, transform .25s cubic-bezier(.3, 1.3, .5, 1); }
+.wl-dialog[data-starting-style], .wl-dialog[data-ending-style] { opacity: 0; transform: scale(.96); }
+.wl-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.wl-peek { margin: -8px -4px -8px -8px; }
+.wl-title { margin: 0; font: var(--c-display-weight) 24px/1.1 var(--c-font-display); letter-spacing: var(--c-display-spacing); }
+.wl-lede { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--c-text-2); }
+.wl-x { align-self: start; }
+.wl-form { display: grid; gap: 14px; }
+.wl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .wl-pair { grid-template-columns: 1fr; } }
+.wl-field { display: grid; gap: 6px; }
+.wl-field > span, .wl-choices legend { font-size: 13.5px; font-weight: 600; }
+.wl-field em { font-style: normal; font-weight: 500; color: var(--c-text-2); margin-left: 4px; }
+.wl-field input, .wl-field textarea { box-sizing: border-box; width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid rgb(19 19 18 / .16); background: #fff;
+  color: var(--c-text); font: 15px/1.4 var(--c-font); resize: vertical; }
+/* Focus shown with the border and a soft ring, so no outline reset elsewhere can hide it. */
+.wl-dialog .wl-field input:focus, .wl-dialog .wl-field textarea:focus { outline: none; border-color: var(--c-series-A);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-series-A) 25%, transparent); }
+.wl-choices { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wl-choices legend { padding: 0; margin-bottom: 8px; }
+.wl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wl-chip { position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 99px; cursor: pointer; font-size: 14px; font-weight: 500;
+  border: 1px solid rgb(19 19 18 / .14); background: #fff; color: var(--c-text); }
+.wl-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.wl-chip:has(input:focus-visible) { outline: 2px solid var(--c-text); outline-offset: 2px; }
+.wl-chip[data-on] { background: var(--c-text); border-color: var(--c-text); color: #fff; }
+.wl-trap { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.wl-error { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fdecea; color: #8a1c12; font-size: 14px; }
+.wl-fine { margin: -4px 0 0; font-size: 12.5px; color: var(--c-text-2); }
+.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 99px; cursor: pointer;
+  border: 1px solid rgb(19 19 18 / .14); background: #fff; color: var(--c-text); font: 600 15px/1 var(--c-font); text-decoration: none; }
+.wl-btn.primary { background: var(--c-text); border-color: var(--c-text); color: #fff; }
+.wl-btn:disabled { opacity: .7; cursor: progress; }
+.wl-btn:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
+.wl-submit { width: 100%; }
+.wl-done { display: grid; gap: 16px; }
+.wl-done p { margin: 0; color: var(--c-text-2); }
+.wl-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }

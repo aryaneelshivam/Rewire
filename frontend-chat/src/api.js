@@ -131,3 +131,13 @@ export function createJob(files, viewers) {
   if (files[1]) form.append('videoB', files[1]);
   return post('/jobs', form);
 }
+
+/** Joins the pilot waitlist (no sign-in needed). entry: { email, name, company, role, media, note, website }. */
+export async function joinWaitlist(entry) {
+  try {
+    return await call('/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) });
+  } catch (e) {
+    if (e.status) throw e;
+    throw Object.assign(new Error('I couldn’t reach Rewire just now. Check your connection and try again.'), { status: 0 });
+  }
+}

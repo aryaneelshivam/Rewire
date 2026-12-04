@@ -31,8 +31,9 @@ const pendingInvite = INVITATION && INVITATION.status !== 'complete' ? INVITATIO
  *   invite  -> an invitation link signs the person up and in; a name is asked for only if Clerk requires one
  *   Google  -> optional (VITE_CLERK_GOOGLE=true), through /sso-callback
  * Accounts are created only from invitations; an email that was not invited is told so.
+ * focusEmail: put the cursor in the email field straight away (off where sign-in is one part of a longer page).
  */
-export default function SignInScreen() {
+export default function SignInScreen({ focusEmail = true }) {
   const { signIn, fetchStatus: signInFetch } = useSignIn();
   const { signUp, fetchStatus: signUpFetch } = useSignUp();
   const [step, setStep] = useState(pendingInvite ? 'invite' : 'email');   // email | code | invite | details
@@ -143,7 +144,7 @@ export default function SignInScreen() {
 
         {step === 'email' && (
           <form className="auth-form" onSubmit={sendCode} noValidate>
-            <Input label="Work email" type="email" autoComplete="email" inputMode="email" autoFocus value={email}
+            <Input label="Work email" type="email" autoComplete="email" inputMode="email" autoFocus={focusEmail} value={email}
               onChange={e => setEmail(e.target.value)} disabled={busy} />
             <Button type="submit" loading={busy} disabled={!signIn}>Email me a code</Button>
             {GOOGLE_ENABLED && (

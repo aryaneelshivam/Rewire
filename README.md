@@ -124,6 +124,9 @@ modal deploy modal_backend.py
 
 Every push to `main` redeploys the dashboard. Preview deployments get their own addresses, which the API does not accept unless added. Vercel's free Hobby plan is for non-commercial use; a commercial beta belongs on Pro.
 
+### The landing page and pilot waitlist
+Signed-out visitors land on a page that explains Rewire, links to the demo (`/demo`), keeps sign-in for invited people, and lets anyone join the pilot waitlist: email (required), name, company, what they are (creator, brand, agency) and what they make (video, audio). Sign-ups go to `POST /api/waitlist`, the one API route that needs no account; they're kept in `waitlist.json` beside the rest of the data (no IP address or tracking), and signing up again with the same email updates the entry. A hidden field turns away simple bots, and the route accepts at most 30 sign-ups every 10 minutes. Admins (`REWIRE_ADMINS`) read the list at `GET /api/admin/waitlist`, or download it with `?format=csv`.
+
 ### The chat assistant
 Beside an analysis, the chat answers its set follow-up questions with charts as before, and anything typed in the box goes to a model on Groq (`backend/assistant.py`, `openai/gpt-oss-120b` by default, or `GROQ_MODEL`), which sees every number the backend produced for the open analysis: the attention curve, measures, drivers per audience and per second, audiences, transcript, scene changes and, for two videos, the comparison. The data is passed in the product's words only (a simulated audience, attention, drivers); internal names never reach the model, and it is told not to describe how Rewire works inside. Answers stream into the chat, with a keep-alive while the model thinks.
 
