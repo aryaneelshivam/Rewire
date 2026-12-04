@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, Menu, Plus, X, Square, Check, Loader2, UploadCloud, MessageCircle, Coins, HelpCircle, PlayCircle, LogOut, Share2, FileText } from 'lucide-react';
+import { ArrowUp, Menu, Plus, X, Square, Check, Loader2, UploadCloud, MessageCircle, Coins, HelpCircle, PlayCircle, LogOut, Share2, FileText, Compass } from 'lucide-react';
 import { AccountContext } from '@/lib/auth-config';
 import AudiencePicker from './AudiencePicker';
 import * as api from './api';
@@ -14,6 +14,8 @@ import AccountMenu from './AccountMenu';
 import ShareDialog from './ShareDialog';
 import { openReport } from './report';
 import Markdown from './Markdown';
+import Tour from './Tour';
+import { TOUR_STEPS } from './tourSteps';
 import { MEDIA, mediumOf, mediaLength } from './medium';
 
 const MAX_FILES = 2;
@@ -273,7 +275,8 @@ export default function App({ demo = false }) {
     add({ id: uid(), role: 'bot', kind: 'typing' });
     try {
       await api.openRun(run.id);
-      const ins = await showResults(run.id, store.get(`rewire-chat:topics:${run.id}`, []));
+      // The demo always starts fresh: no questions replayed from an earlier visit.
+      const ins = await showResults(run.id, demo ? [] : store.get(`rewire-chat:topics:${run.id}`, []));
       patch(msgId, { thumbs: Object.values(ins.media).map(x => api.mediaUrl(x.thumb)).filter(Boolean) });
     } catch (e) {
       setMessages(m => m.filter(x => x.kind !== 'typing'));
@@ -293,12 +296,23 @@ export default function App({ demo = false }) {
 
   const cancel = jobId => api.cancelJob(jobId).catch(() => {});
 
-  // The demo opens its saved analysis straight away, as if picked from the history.
+  // The demo opens its saved analysis straight away, as if picked from the history (once, however often React
+  // runs effects), and Peek's tour starts by itself on a first visit.
+  const demoOpened = useRef(false);
   useEffect(() => {
-    if (!demo) return;
+    if (!demo || demoOpened.current) return;
+    demoOpened.current = true;
     api.fetchRuns().then(r => r.runs?.[0] && openPast(r.runs[0])).catch(() => {});
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
+  const [touring, setTouring] = useState(false);
+  const tourReady = demo && !!results && !!insights;
+  useEffect(() => {
+    if (!tourReady || store.get('rewire-demo:toured', false)) return undefined;
+    const t = setTimeout(() => setTouring(true), 900);
+    return () => clearTimeout(t);
+  }, [tourReady]);
+  const endTour = () => { setTouring(false); store.set('rewire-demo:toured', true); };
 
   // The box at the bottom: an upload box until there's a result to talk about, then a chat box.
   const mode = demo || (insights && !uploadAgain) ? 'chat' : 'upload';
@@ -412,6 +426,9 @@ export default function App({ demo = false }) {
           {demo && (
             <span className="demo-tag">
               <span className="demo-badge">Demo</span>
+              <button className="head-btn demo-tour" onClick={() => setTouring(true)} disabled={!tourReady || touring} aria-label="Take the tour">
+                <Compass size={16} aria-hidden="true" /><span>Tour</span>
+              </button>
               <a className="head-btn demo-signin" href="/">Sign in</a>
             </span>
           )}
@@ -462,6 +479,7 @@ export default function App({ demo = false }) {
           </div>
         </aside>
       )}
+      {touring && <Tour steps={TOUR_STEPS} ctx={{ wide, setChat: setChatOpen, setMenu }} onClose={endTour} />}
     </div>
   );
 }
