@@ -457,7 +457,7 @@ export default function App({ demo = false }) {
 
         {results ? (
           <div className="results-scroll">
-            <ResultsView key={results.key} overview={results.overview} media={results.media} winner={results.winner}
+            <ResultsView key={results.key} overview={results.overview} media={results.media} winner={results.winner} showAllTracks={demo}
               runKey={results.key} ins={insights} onNewVideo={demo ? undefined : () => { setUploadAgain(true); setChatOpen(true); }} />
           </div>
         ) : thread}

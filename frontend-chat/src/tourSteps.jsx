@@ -75,7 +75,7 @@ export const TOUR_STEPS = [
   // The timeline
   {
     target: q('.tl-title'), title: 'The timeline', mood: 'listening',
-    body: 'The whole video on one time axis. Click anywhere on it to jump the video there, or drag across it to select a stretch to replay on a loop. These chips show Variant A, B, or both stacked to compare.',
+    body: 'The whole video on one time axis. Click anywhere on it to jump the video there, or drag across it to select a stretch to replay on a loop. Both versions are stacked here to compare; these chips show one or both.',
   },
   {
     target: q('.tl-tools'), title: 'Filters and notes', mood: 'idle',

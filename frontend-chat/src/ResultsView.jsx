@@ -145,7 +145,7 @@ function NowPanel({ v, t, sentences, tone, playing }) {
  * under them the dashboard's detailed timeline with three extra lanes per video: the attention curve (hook, dips,
  * best moment), each audience's response, and the driver rising most each second. One playhead runs through all.
  */
-export default function ResultsView({ overview, media, winner, runKey, onNewVideo, ins }) {
+export default function ResultsView({ overview, media, winner, runKey, onNewVideo, ins, showAllTracks = false }) {
   const variants = Object.keys(overview);
   const single = variants.length === 1;
   const [focus, setFocus] = useState(single || winner !== 'B' ? 'A' : 'B');
@@ -289,6 +289,7 @@ export default function ResultsView({ overview, media, winner, runKey, onNewVide
         loopRange={loopRange}
         storageKey={`rewire-chat-notes:${runKey}`}
         eventTypes={CHAT_EVENT_TYPES}
+        showAll={showAllTracks}
       />
       {seen.size > 0 && (
         <p className="drv-legend" aria-label="Driver colours">

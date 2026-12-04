@@ -52,10 +52,11 @@ function stack(events, duration, gap = 2.4, rows = 2) {
 /**
  * eventTypes overrides how markers are named and sourced (EVENT_TYPES by default); without onOpenTab the
  * "Open in" menus are left out, for hosts that have no analysis tabs to open. A track can carry `lanes`: extra rows
- * ({ id, label, hint, height, render({ pct, end, duration, currentTime }) }) on the same time axis. A track with
+ * ({ id, label, hint, height, render({ pct, end, duration, currentTime }) }) on the same time axis. `showAll` starts
+ * with every variant's track shown together, rather than only the one in focus. A track with
  * `audio` is sound only: its filmstrip row shows `poster` (the waveform) instead of frames and scene cuts.
  */
-export default function CreativeTimeline({ duration: fullDuration, currentTime, onSeek, tracks, focus, onFocusChange, onOpenTab, onPlayRange, loopRange, storageKey, eventTypes = EVENT_TYPES }) {
+export default function CreativeTimeline({ duration: fullDuration, currentTime, onSeek, tracks, focus, onFocusChange, onOpenTab, onPlayRange, loopRange, storageKey, eventTypes = EVENT_TYPES, showAll = false }) {
   const videoOf = useVideoAnalyses(tracks.map(t => t.videoUrl), fullDuration);
   const all = useMemo(() => tracks.map(track => {
     const read = videoOf(track.videoUrl);
@@ -71,7 +72,7 @@ export default function CreativeTimeline({ duration: fullDuration, currentTime, 
   // variants shows them together; going back to one moves the focus there. The set is never left empty.
   const winner = (tracks.find(t => t.isWinner) ?? tracks[0])?.variant;
   const lead = tracks.some(t => t.variant === focus) ? focus : winner;
-  const [picked, setPicked] = useState(null);
+  const [picked, setPicked] = useState(() => (showAll && tracks.length > 1 ? tracks.map(t => t.variant) : null));
   const shown = (picked ?? [lead]).filter(v => tracks.some(t => t.variant === v));
   const visible = shown.length ? shown : [lead];
   const pickVariants = next => {
