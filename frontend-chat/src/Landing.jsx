@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, PlayCircle, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2 } from 'lucide-react';
+import { ArrowRight, PlayCircle, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check } from 'lucide-react';
 import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
 import Mascot from './Mascot';
@@ -17,6 +17,29 @@ const FEATURES = [
   { icon: Sparkles, title: 'Why it works', body: 'Eight drivers, from payoff and story to sound and urge to act.' },
   { icon: MessageCircle, title: 'Ask anything', body: 'An assistant that answers from every number in your analysis.' },
   { icon: Share2, title: 'Share and report', body: 'An image card for the team chat, and a printable report.' },
+];
+
+// Pricing: the pilot is open (invited testers get test credits); Pro and Team have no prices yet.
+const PLANS = [
+  {
+    id: 'pilot', name: 'Pilot', price: 'Free', note: 'while the pilot runs', badge: 'Open now',
+    blurb: 'For creators, brands and agencies who want to test Rewire on real ads and help shape it.',
+    features: ['Test credits for your own ads', 'Video and audio, up to 3 minutes', 'Compare two versions head to head',
+      '200 to 1,000 simulated viewers', 'The assistant, share cards and reports'],
+    cta: 'Join the waitlist', action: 'join',
+  },
+  {
+    id: 'pro', name: 'Pro', price: 'Coming soon', note: 'priced at launch',
+    blurb: 'For creators and brands who test their ads every week.',
+    features: ['Everything in Pilot', 'Monthly credits for regular testing', 'Your full history of analyses', 'Priority support'],
+    cta: 'Get notified', action: 'join',
+  },
+  {
+    id: 'team', name: 'Team', price: 'Talk to us', note: 'custom pricing',
+    blurb: 'For agencies and in-house teams testing for several brands or clients.',
+    features: ['Everything in Pro', 'Seats for your whole team', 'A shared workspace', 'Invoicing'],
+    cta: 'Talk to us', action: 'join',
+  },
 ];
 
 /**
@@ -39,6 +62,7 @@ export default function Landing() {
         <a className="land-brand" href="/" aria-label="Rewire home"><Mascot mood="idle" size={28} />rewire</a>
         <nav className="land-links" aria-label="Rewire">
           <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
           <a href="/demo">Demo</a>
           <button type="button" className="land-link-btn" onClick={toSignIn}>Sign in</button>
         </nav>
@@ -100,6 +124,28 @@ export default function Landing() {
           </ul>
         </section>
 
+        <section className="land-section" id="pricing" aria-labelledby="pricing-title">
+          <h2 id="pricing-title">Pricing</h2>
+          <p className="land-section-lede">Rewire is free for pilot testers while we build it. Paid plans come later, priced in rupees and dollars.</p>
+          <ul className="land-plans">
+            {PLANS.map(plan => (
+              <li key={plan.id} className="land-plan" data-open={plan.badge ? true : undefined} aria-labelledby={`plan-${plan.id}`}>
+                <div className="land-plan-head">
+                  <h3 id={`plan-${plan.id}`}>{plan.name}</h3>
+                  {plan.badge && <span className="land-plan-badge">{plan.badge}</span>}
+                </div>
+                <p className="land-plan-price"><strong>{plan.price}</strong><span>{plan.note}</span></p>
+                <p className="land-plan-blurb">{plan.blurb}</p>
+                <button type="button" className={`land-btn${plan.badge ? ' primary' : ''} land-plan-cta`} onClick={join}>{plan.cta}</button>
+                <ul className="land-plan-features">
+                  {plan.features.map(f => <li key={f}><Check size={16} strokeWidth={2.25} aria-hidden="true" />{f}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <p className="land-plans-foot">Pilot testers hear about prices first, before anyone else.</p>
+        </section>
+
         <section className="land-pilot" aria-labelledby="pilot-title">
           <Peek className="land-pilot-peek" size={96} state="celebrating" intro={false} />
           <div>
@@ -115,7 +161,7 @@ export default function Landing() {
 
       <footer className="land-foot">
         <p>Rewire’s scores are predictions from a simulated audience, not measurements of real viewers. They’re best for comparing versions and finding what to fix.</p>
-        <p className="land-foot-links"><a href="/demo">Demo</a><button type="button" className="land-link-btn" onClick={toSignIn}>Sign in</button><button type="button" className="land-link-btn" onClick={join}>Join the waitlist</button></p>
+        <p className="land-foot-links"><a href="#pricing">Pricing</a><a href="/demo">Demo</a><button type="button" className="land-link-btn" onClick={toSignIn}>Sign in</button><button type="button" className="land-link-btn" onClick={join}>Join the waitlist</button></p>
       </footer>
 
       <WaitlistDialog open={joining} onOpenChange={setJoining} />
