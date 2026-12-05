@@ -4,6 +4,7 @@ import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
 import Mascot from './Mascot';
 import WaitlistDialog from './WaitlistDialog';
+import LandingPreview from './LandingPreview';
 
 const STEPS = [
   { icon: UploadCloud, title: 'Upload your ad', body: 'A video or audio file, up to 3 minutes. Add a second version to compare them head to head.' },
@@ -62,6 +63,7 @@ export default function Landing() {
         <a className="land-brand" href="/" aria-label="Rewire home"><Mascot mood="idle" size={28} />rewire</a>
         <nav className="land-links" aria-label="Rewire">
           <a href="#how">How it works</a>
+          <a href="#preview">Preview</a>
           <a href="#pricing">Pricing</a>
           <a href="/demo">Demo</a>
           <button type="button" className="land-link-btn" onClick={toSignIn}>Sign in</button>
@@ -108,6 +110,8 @@ export default function Landing() {
             })}
           </ol>
         </section>
+
+        <LandingPreview />
 
         <section className="land-section" aria-labelledby="see-title">
           <h2 id="see-title">What you get</h2>
