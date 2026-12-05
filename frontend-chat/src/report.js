@@ -19,7 +19,7 @@ function attentionSvg(ins) {
   const y = v => T + (1 - v / 100) * (H - T - B);
   const parts = [];
   for (const g of [0, 25, 50, 75, 100]) {
-    parts.push(`<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="#e7e2da"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end" class="ax">${g}</text>`);
+    parts.push(`<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="#ebebeb"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end" class="ax">${g}</text>`);
   }
   const ticks = 5;
   for (let k = 0; k <= ticks; k++) {
@@ -27,7 +27,7 @@ function attentionSvg(ins) {
     parts.push(`<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="ax">${clock(contentTime(i))}</text>`);
   }
   if (curves.length === 1) {
-    for (const d of curves[0].dips) parts.push(`<rect x="${x(d.from)}" y="${T}" width="${Math.max(4, x(d.to) - x(d.from))}" height="${H - T - B}" fill="#8a847b" opacity=".12" rx="4"/>`);
+    for (const d of curves[0].dips) parts.push(`<rect x="${x(d.from)}" y="${T}" width="${Math.max(4, x(d.to) - x(d.from))}" height="${H - T - B}" fill="#7b7b7b" opacity=".12" rx="4"/>`);
   }
   for (const c of curves) {
     const tone = TONE[c.key] ?? TONE.A;
@@ -89,17 +89,17 @@ export function buildReport(ins) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#151412; --ink2:#4d4943; --ink3:#8a847b; --line:#e7e2da; --soft:#f6f3ee; }
+  :root { --ink:#0d0d0d; --ink2:#4a4a4a; --ink3:#7b7b7b; --line:#ebebeb; --soft:#f6f6f6; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ece7df; color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; justify-content: center; padding: 10px; background: rgb(236 231 223 / .9); backdrop-filter: blur(8px); }
+  body { margin: 0; background: #f2f2f2; color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; justify-content: center; padding: 10px; background: rgb(242 242 242 / .92); backdrop-filter: blur(8px); }
   .bar button, .bar a { font: 600 13px Inter, sans-serif; padding: 9px 16px; border-radius: 99px; border: 1px solid rgb(19 19 18 / .14); background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
   .bar button.primary { background: var(--ink); color: #fff; border-color: transparent; }
   .page { width: min(210mm, 100%); margin: 16px auto 40px; padding: 18mm 16mm; background: #fff; box-shadow: 0 10px 40px -20px rgb(0 0 0 / .3); }
   header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .brand { display: flex; align-items: center; gap: 8px; font: 700 20px 'Inter Tight', Inter, sans-serif; }
   .meta { text-align: right; font-size: 12px; color: var(--ink3); }
-  .hero { margin: 22px 0 6px; padding: 20px 22px; border-radius: 16px; background: linear-gradient(178deg, #b4ddd2, #d5dcc3 30%, #efd3a2 62%, #ebbf9a 82%, #d8b3b5); }
+  .hero { margin: 22px 0 6px; padding: 20px 22px; border-radius: 16px; background: var(--soft); border: 1px solid var(--line); }
   .kicker { margin: 0; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
   h1 { margin: 6px 0 4px; font: 700 30px/1.08 'Inter Tight', Inter, sans-serif; letter-spacing: -.03em; }
   .hero p.sub { margin: 6px 0 0; color: var(--ink2); font-size: 14.5px; }

@@ -85,9 +85,9 @@ export default function App({ demo = false }) {
     const root = document.documentElement;
     root.dataset.look = theme;
     root.dataset.theme = 'light';
-    root.dataset.accent = 'orange';
+    root.dataset.accent = 'neutral';   // black, set in styles.css
     // The phone's status bar and browser chrome take the page's background.
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#b4ddd2');   // the gradient's top
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffffff');
   }, [theme]);
   useEffect(() => {
     if (!menu) return;

@@ -1,6 +1,6 @@
 /**
  * The share card: one analysis as a 1080×1350 PNG (4:5, the size feeds show whole), drawn on a canvas so it needs
- * no library and nothing from another site (which would block exporting it). Aura gradient, Peek, the verdict, three
+ * no library and nothing from another site (which would block exporting it). A white card, Peek, the verdict, three
  * numbers and the attention curve.
  */
 import { analysisFacts, scaledCurves, TONE } from './facts';
@@ -8,9 +8,9 @@ import { analysisFacts, scaledCurves, TONE } from './facts';
 const W = 1080;
 const H = 1350;
 const PAD = 72;
-const INK = '#151412';
-const INK2 = '#4d4943';
-const INK3 = '#8a847b';
+const INK = '#0d0d0d';
+const INK2 = '#4a4a4a';
+const INK3 = '#7b7b7b';
 const DISPLAY = '"Inter Tight", Inter, system-ui, sans-serif';
 const BODY = 'Inter, system-ui, sans-serif';
 
@@ -45,8 +45,9 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 function stat(ctx, x, y, w, label, value, note) {
-  ctx.fillStyle = '#f6f3ee';
+  ctx.fillStyle = '#ffffff';
   roundRect(ctx, x, y, w, 150, 26); ctx.fill();
+  ctx.strokeStyle = '#e7e7e7'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = INK3; ctx.font = `500 24px ${BODY}`;
   ctx.fillText(label, x + 26, y + 46);
   ctx.fillStyle = INK; ctx.font = `700 52px ${DISPLAY}`;
@@ -96,10 +97,8 @@ export async function renderShareCard(ins) {
   const ctx = canvas.getContext('2d');
   ctx.textBaseline = 'alphabetic';
 
-  // The Aura gradient.
-  const bg = ctx.createLinearGradient(0, 0, W * 0.035, H);
-  [['#b4ddd2', 0], ['#d5dcc3', 0.28], ['#efd3a2', 0.58], ['#ebbf9a', 0.78], ['#d8b3b5', 1]].forEach(([c, s]) => bg.addColorStop(s, c));
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // A white card.
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 
   // Brand.
   ctx.drawImage(peek, PAD, PAD - 6, 76, 76);
@@ -121,10 +120,7 @@ export async function renderShareCard(ins) {
   // The panel: three numbers and the curve.
   const top = Math.max(y + 56, 640);
   const panelH = H - top - 150;
-  ctx.save();
-  ctx.shadowColor = 'rgba(80,50,20,.18)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
-  ctx.fillStyle = '#ffffff'; roundRect(ctx, PAD - 16, top, W - (PAD - 16) * 2, panelH, 44); ctx.fill();
-  ctx.restore();
+  ctx.fillStyle = '#f6f6f6'; roundRect(ctx, PAD - 16, top, W - (PAD - 16) * 2, panelH, 44); ctx.fill();
 
   const inner = PAD + 14;
   const tileW = (W - inner * 2 - 2 * 18) / 3;

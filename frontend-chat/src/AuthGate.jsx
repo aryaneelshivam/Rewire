@@ -8,13 +8,13 @@ import Landing from './Landing';
 
 /**
  * Sign-in, shared with the dashboard: the same Clerk app, the same invite-only email-code flow (the dashboard's
- * SignInScreen), shown here on the Aura gradient with Peek. With no publishable key the app runs as one local user.
+ * SignInScreen), shown here on the white landing page with Peek. With no publishable key the app runs as one local user.
  */
 
 function useAura() {
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.look = 'aura'; root.dataset.theme = 'light'; root.dataset.accent = 'orange';
+    root.dataset.look = 'aura'; root.dataset.theme = 'light'; root.dataset.accent = 'neutral';
   }, []);
 }
 

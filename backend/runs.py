@@ -81,10 +81,10 @@ def thumbnail(video: Path, out: Path, at: float = 1.0):
     """A small frame from the video, for the workspace list; for audio, a picture of its waveform. Missing
     thumbnails are not an error."""
     if video.suffix.lower() in AUDIO_SUFFIXES:
-        # The waveform is drawn on transparency, which a JPEG would turn black: lay it on the app's warm white.
+        # The waveform is drawn on transparency, which a JPEG would turn black: lay it on white.
         command = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-filter_complex",
                    "[0:a]aformat=channel_layouts=mono,showwavespic=s=640x360:colors=#e0743f:scale=sqrt[w];"
-                   "color=c=#fbf6ef:s=640x360[bg];[bg][w]overlay=format=auto,format=yuv420p",
+                   "color=c=#ffffff:s=640x360[bg];[bg][w]overlay=format=auto,format=yuv420p",
                    "-frames:v", "1", "-q:v", "3", str(out)]
     else:
         command = ["ffmpeg", "-loglevel", "error", "-y", "-ss", str(at), "-i", str(video), "-frames:v", "1",
