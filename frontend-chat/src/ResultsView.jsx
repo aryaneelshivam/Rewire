@@ -79,6 +79,82 @@ function DriverLane({ detail, pct }) {
   ));
 }
 
+/** Shared scales for every version's lanes, so they compare directly. */
+function scalesFor(ins) {
+  const curves = (ins?.videos ?? []).flatMap(v => v.curve);
+  const auds = (ins?.videos ?? []).flatMap(v => (v.detail ? Object.values(v.detail.audiences).flat() : []));
+  return { lo: Math.min(...curves), hi: Math.max(...curves), alo: Math.min(...auds), ahi: Math.max(...auds) };
+}
+
+/** A version's three extra timeline lanes: attention, each audience, and the rising driver. */
+function lanesFor(vid, scales, tone) {
+  if (!vid) return [];
+  return [
+    { id: 'attention', label: 'Attention', hint: 'Predicted attention each second. The shaded start is the hook; grey bands are dips.', height: 46,
+      render: ({ pct, end }) => <AttentionLane v={vid} lo={scales.lo} hi={scales.hi} end={end} pct={pct} tone={tone} /> },
+    ...(vid.detail ? [
+      { id: 'audiences', label: <AudienceLabels cohorts={vid.detail.cohorts} />, hint: 'How each audience responds, second by second. Darker is a stronger response.', height: 58,
+        render: ({ pct }) => <AudienceLane detail={vid.detail} lo={scales.alo} hi={scales.ahi} pct={pct} tone={tone} /> },
+      { id: 'drivers', label: 'Rising', hint: 'The driver rising most each second, against its own usual level.', height: 22,
+        render: ({ pct }) => <DriverLane detail={vid.detail} pct={pct} /> },
+    ] : []),
+  ];
+}
+
+/** The key under the timeline: driver colours, and the audience shades. */
+function TimelineKey({ ins, tone }) {
+  const seen = new Set((ins?.videos ?? []).flatMap(v => v.detail?.rising ?? []));
+  if (!seen.size) return null;
+  return (
+    <p className="drv-legend" aria-label="Driver colours">
+      {MIX_KEYS.filter(d => seen.has(d)).map(d => <span key={d}><i data-drv={d} />{MIX[d]}</span>)}
+      <span className="aud-key" aria-label="Audiences: lighter is weaker, darker is stronger">
+        Audiences: weaker
+        <span className="aud-key-steps" data-tone={tone}>{[0, 1, 2, 3, 4].map(i => <b key={i} data-step={i} />)}</span>
+        stronger
+      </span>
+    </p>
+  );
+}
+
+/**
+ * The results timeline on its own, without the player: every version stacked on one time axis, with its sections,
+ * filmstrip, dialogue, markers and the three lanes. The playhead moves by clicking, or plays through when `playing`.
+ * Used for the landing page's preview.
+ */
+export function TimelinePreview({ overview, media, ins, winner, playing = false, storageKey = 'rewire-preview-notes' }) {
+  const variants = Object.keys(overview);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [loopRange, setLoopRange] = useState(null);
+  const duration = Math.max(...variants.map(v => overview[v].n_timesteps));
+  useEffect(() => {
+    if (!playing) return undefined;
+    const id = setInterval(() => setCurrentTime(t => {
+      const next = t + 1;
+      if (loopRange) return next >= loopRange.end ? loopRange.start : next;
+      return next >= duration ? 0 : next;
+    }), 1000);
+    return () => clearInterval(id);
+  }, [playing, duration, loopRange]);
+  const tracks = useMemo(() => {
+    const scales = scalesFor(ins);
+    return variants.map(v => ({
+      variant: v, overview: overview[v], videoUrl: mediaUrl(media?.[v]?.video),
+      isWinner: v === (winner === 'B' ? 'B' : 'A'),
+      lanes: lanesFor(ins?.videos.find(x => x.key === v), scales, v === 'B' ? 'b' : 'a'),
+    }));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overview, media, winner, ins]);
+  return (
+    <>
+      <CreativeTimeline duration={duration} currentTime={currentTime} onSeek={t => setCurrentTime(Math.max(0, Math.min(duration - 1, t)))}
+        tracks={tracks} focus={winner === 'B' ? 'B' : 'A'} onPlayRange={span => { setLoopRange(span); if (span) setCurrentTime(span.start); }}
+        loopRange={loopRange} storageKey={storageKey} eventTypes={CHAT_EVENT_TYPES} showAll />
+      <TimelineKey ins={ins} tone="a" />
+    </>
+  );
+}
+
 /** What's happening at the playhead in the video in the player: attention, audiences, the rising driver, the line. */
 /** How Peek watches along: hooked at the best moment and the strongest stretches, bored in the weakest, leaning in
  * while it plays, and resting when paused. */
@@ -199,28 +275,13 @@ export default function ResultsView({ overview, media, winner, runKey, onNewVide
 
   const videoOf = v => ins?.videos.find(x => x.key === v);
   // Shared scales, so both videos' lanes compare directly.
-  const scales = useMemo(() => {
-    const curves = (ins?.videos ?? []).flatMap(v => v.curve);
-    const auds = (ins?.videos ?? []).flatMap(v => (v.detail ? Object.values(v.detail.audiences).flat() : []));
-    return { lo: Math.min(...curves), hi: Math.max(...curves), alo: Math.min(...auds), ahi: Math.max(...auds) };
-  }, [ins]);
+  const scales = useMemo(() => scalesFor(ins), [ins]);
 
-  const tracks = useMemo(() => variants.map(v => {
-    const vid = videoOf(v);
-    const tone = v === 'B' ? 'b' : 'a';
-    const lanes = vid ? [
-      { id: 'attention', label: 'Attention', hint: 'Predicted attention each second. The shaded start is the hook; grey bands are dips.', height: 46,
-        render: ({ pct, end }) => <AttentionLane v={vid} lo={scales.lo} hi={scales.hi} end={end} pct={pct} tone={tone} /> },
-      ...(vid.detail ? [
-        { id: 'audiences', label: <AudienceLabels cohorts={vid.detail.cohorts} />, hint: 'How each audience responds, second by second. Darker is a stronger response.', height: 58,
-          render: ({ pct }) => <AudienceLane detail={vid.detail} lo={scales.alo} hi={scales.ahi} pct={pct} tone={tone} /> },
-        { id: 'drivers', label: 'Rising', hint: 'The driver rising most each second, against its own usual level.', height: 22,
-          render: ({ pct }) => <DriverLane detail={vid.detail} pct={pct} /> },
-      ] : []),
-    ] : [];
-    return { variant: v, overview: overview[v], videoUrl: videoUrl(v), audio, poster: audio ? thumbUrl(v) : undefined, isWinner: v === (winner === 'B' ? 'B' : 'A'), lanes };
+  const tracks = useMemo(() => variants.map(v => ({
+    variant: v, overview: overview[v], videoUrl: videoUrl(v), audio, poster: audio ? thumbUrl(v) : undefined,
+    isWinner: v === (winner === 'B' ? 'B' : 'A'), lanes: lanesFor(videoOf(v), scales, v === 'B' ? 'b' : 'a'),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [overview, media, winner, ins, scales]);
+  })), [overview, media, winner, ins, scales]);
 
   const sentences = useMemo(() => sentencesOf(overview[focus]?.transcript), [overview, focus]);
   // Wide: the readout sits beside the player. Narrow (the chat open beside it, or a phone): it moves under the
@@ -235,7 +296,6 @@ export default function ResultsView({ overview, media, winner, runKey, onNewVide
     return () => ro.disconnect();
   }, []);
   const now = <NowPanel v={videoOf(focus)} t={currentTime} sentences={sentences} tone={focus === 'B' ? 'b' : 'a'} playing={isPlaying} />;
-  const seen = new Set((ins?.videos ?? []).flatMap(v => v.detail?.rising ?? []));
 
   return (
     <div className="results" ref={box}>
@@ -291,16 +351,7 @@ export default function ResultsView({ overview, media, winner, runKey, onNewVide
         eventTypes={CHAT_EVENT_TYPES}
         showAll={showAllTracks}
       />
-      {seen.size > 0 && (
-        <p className="drv-legend" aria-label="Driver colours">
-          {MIX_KEYS.filter(d => seen.has(d)).map(d => <span key={d}><i data-drv={d} />{MIX[d]}</span>)}
-          <span className="aud-key" aria-label="Audiences: lighter is weaker, darker is stronger">
-            Audiences: weaker
-            <span className="aud-key-steps" data-tone={focus === 'B' ? 'b' : 'a'}>{[0, 1, 2, 3, 4].map(i => <b key={i} data-step={i} />)}</span>
-            stronger
-          </span>
-        </p>
-      )}
+      <TimelineKey ins={ins} tone={focus === 'B' ? 'b' : 'a'} />
       {!roomy && now}
     </div>
   );

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Loader2, Trophy, Zap, TrendingDown, Sparkles, Users, Waves, Wrench } from 'lucide-react';
+import { ArrowRight, Loader2, Trophy, Zap, TrendingDown, Sparkles, Users, Waves, Wrench, Play, Pause } from 'lucide-react';
 import { ANSWERS, Verdict } from './answers';
 import { buildInsights } from './insights';
+import { TimelinePreview } from './ResultsView';
 
 /**
  * The landing page's preview: the real charts and answers from a finished analysis (the demo, vidA vs vidB), drawn
@@ -21,6 +22,8 @@ const VIEWS = [
 export default function LandingPreview() {
   const box = useRef(null);
   const [ins, setIns] = useState(null);
+  const [data, setData] = useState(null);       // the raw analysis, for the timeline
+  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [view, setView] = useState('verdict');
 
@@ -31,7 +34,7 @@ export default function LandingPreview() {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      fetch('/demo-media/analysis.json').then(r => r.json()).then(d => setIns(buildInsights(d)), () => setFailed(true));
+      fetch('/demo-media/analysis.json').then(r => r.json()).then(d => { setData(d); setIns(buildInsights(d)); }, () => setFailed(true));
     }, { rootMargin: '400px 0px' });
     io.observe(el);
     return () => io.disconnect();
@@ -74,6 +77,27 @@ export default function LandingPreview() {
               <p className="lp-wait">{failed ? 'The preview couldn’t load. Open the demo instead.' : <><Loader2 size={18} className="spin" aria-hidden="true" />Loading a real result…</>}</p>
             )}
           </div>
+        </div>
+      </div>
+      <h3 className="lp-sub">Both versions, second by second</h3>
+      <p className="land-section-lede">
+        The timeline lines the two versions up on one time axis: scenes, dialogue and key moments, then attention, each
+        audience and the driver rising most. Click anywhere to move the playhead, or drag to select a stretch.
+      </p>
+      <div className="lp-window lp-timeline">
+        <div className="lp-bar">
+          <span className="lp-dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="lp-title">vidA vs vidB · Timeline</span>
+          <button type="button" className="lp-play" onClick={() => setPlaying(p => !p)} disabled={!ins} aria-pressed={playing}>
+            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}{playing ? 'Pause' : 'Play through'}
+          </button>
+        </div>
+        <div className="lp-body lp-timeline-body">
+          {ins && data ? (
+            <TimelinePreview overview={data.overview} media={data.status.media} ins={ins} winner={ins.verdict.winner ?? 'A'} playing={playing} />
+          ) : (
+            <p className="lp-wait">{failed ? 'The preview couldn’t load. Open the demo instead.' : <><Loader2 size={18} className="spin" aria-hidden="true" />Loading a real result…</>}</p>
+          )}
         </div>
       </div>
       <a className="land-btn lp-cta" href="/demo">Open the full demo, with the video and timeline<ArrowRight size={18} aria-hidden="true" /></a>

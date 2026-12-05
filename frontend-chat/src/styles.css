@@ -1063,3 +1063,15 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
   .lp-body { padding: 12px; min-height: 0; }
   .lp-cta { width: 100%; white-space: normal; text-align: center; height: auto; min-height: 50px; padding: 12px 18px; }
 }
+/* The landing page's timeline preview: the real results timeline, both versions stacked. */
+.lp-sub { margin: 44px 0 10px; font: var(--c-display-weight) clamp(22px, 2.6vw, 28px)/1.1 var(--c-font-display); letter-spacing: var(--c-display-spacing); }
+.lp-timeline .lp-bar { gap: 12px; }
+.lp-play { all: unset; cursor: pointer; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 99px;
+  background: #0d0d0d; color: #fff; font-size: 12.5px; font-weight: 600; }
+.lp-play:disabled { opacity: .4; cursor: default; }
+.lp-play:focus-visible { outline: 2px solid #0d0d0d; outline-offset: 2px; }
+.lp-timeline-body { min-height: 0; padding: 4px 18px 18px; background: #ffffff; }
+.lp-timeline-body .timeline { padding: 0; border: 0; background: none; box-shadow: none; }
+@media (max-width: 900px) { .lp-timeline-body { padding: 4px 10px 12px; } }
+/* No player beside this timeline, so the version "in player" isn't marked (the winner still is). */
+.lp-timeline .tl-label-note + .tl-label-note { display: none; }
