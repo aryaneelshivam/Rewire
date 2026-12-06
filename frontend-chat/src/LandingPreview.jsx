@@ -28,14 +28,14 @@ function DemoSentence({ ins, data }) {
   const w = ins?.videos.find(v => v.key === ins.verdict.winner);
   const l = w && ins.videos.find(v => v.key !== w.key);
   if (!w) {
-    return <Prose className="cp-section">Here’s <Chip icon={Film} tail=":">a real comparison</Chip> two cuts of a snack ad, each shown to <Chip icon={Users} tail=".">200 viewers</Chip> Pick a question.</Prose>;
+    return <Prose reveal className="cp-section">Here’s <Chip icon={Film} tail=":">a real comparison</Chip> two cuts of a snack ad, each shown to <Chip icon={Users} tail=".">200 viewers</Chip> Pick a question.</Prose>;
   }
   const overall = data?.ab?.overall ?? {};
   const led = overall.cohorts_led?.[w.key] ?? 0;
   const dip = l.dips[0];
   const thumb = k => ins.media[k]?.thumb;
   return (
-    <Prose className="cp-section">
+    <Prose reveal className="cp-section">
       In this real comparison, <Chip img={thumb(w.key)}>{w.name}</Chip> lands <Chip icon={Trophy}>{Math.round(ins.verdict.lead)}% stronger</Chip> than{' '}
       <Chip img={thumb(l.key)}>{l.name}</Chip> and wins <Chip icon={Users} tail=".">{led} of {overall.cohorts ?? 4} age groups</Chip>{' '}
       Its best moment is at <Chip icon={Star}>{clock(w.peakContent)}</Chip>

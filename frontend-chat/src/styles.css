@@ -160,7 +160,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 /* Follow-up chips scroll sideways on a phone, so they take one row under the answer. */
 .chips { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -14px; padding: 2px 14px; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 24px), transparent); }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px; border: var(--c-border); border-radius: 999px; background: var(--c-surface); font-size: 15px; color: var(--c-text); white-space: nowrap; transition: transform .15s, background-color .15s; }
+.chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px; border: var(--c-border); border-radius: 13px; background: var(--c-surface); font-size: 15px; color: var(--c-text); white-space: nowrap; transition: transform .15s, background-color .15s; }
 .chip:active:not(:disabled) { background: var(--c-surface-2); transform: scale(.97); }
 .chip-strong { background: var(--c-accent); color: var(--c-accent-text); border-color: transparent; font-weight: 600; }
 .chip-strong:active:not(:disabled) { background: var(--c-accent); filter: brightness(1.05); }
@@ -277,8 +277,8 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .results .player-scrub [class*="_marks_"] { display: none; }
 /* Comparisons: a switch for which video plays, on the player's header line. */
 .player-wrap { position: relative; min-width: 0; }
-.player-switch { position: absolute; top: -2px; right: 0; z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgb(19 19 18 / .06); }
-.player-switch button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 3px; border: 0; border-radius: 99px; background: none; color: var(--c-text-2); font: 500 12.5px/1 var(--c-font); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.player-switch { position: absolute; top: -2px; right: 0; z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgb(19 19 18 / .06); }
+.player-switch button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 3px; border: 0; border-radius: 10px; background: none; color: var(--c-text-2); font: 500 12.5px/1 var(--c-font); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
 .player-switch button:hover { color: var(--c-text); }
 .player-switch button[aria-selected="true"] { background: #fff; color: var(--c-text); box-shadow: 0 1px 3px rgb(19 19 18 / .12); }
 .player-switch img, .player-switch-dot { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; background: rgb(19 19 18 / .1); }
@@ -416,16 +416,16 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .upload-file-meta[data-long] { color: #d6453d; font-weight: 600; }
 .upload-add { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 1.5px dashed color-mix(in oklab, var(--c-text-3) 45%, transparent); border-radius: var(--c-radius-sm); background: none; color: var(--c-text-2); font-size: 14px; }
 .upload-row { display: flex; align-items: center; gap: 6px; padding: 2px 2px 0 4px; }
-.upload-back { margin-left: auto; display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--c-text-2); font-size: 14px; }
+.upload-back { margin-left: auto; display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 15px; background: none; color: var(--c-text-2); font-size: 14px; }
 .upload-back-text { display: none; }
 .versus-table thead .stats-name { white-space: normal; align-items: flex-start; line-height: 1.25; }
 .versus-table thead .stats-name i { margin-top: 4px; }
-.analyse { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--c-accent); color: var(--c-accent-text); font-weight: 600; }
+.analyse { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border: 0; border-radius: 15px; background: var(--c-accent); color: var(--c-accent-text); font-weight: 600; }
 .upload-back + .analyse { margin-left: 0; }
-.new-video { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 99px; background: var(--c-surface-2); color: var(--c-text-2); font-size: 14px; }
+.new-video { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--c-surface-2); color: var(--c-text-2); font-size: 14px; }
 
 /* ── Audience picker (Base UI combobox + preview card) ─ */
-.aud-trigger { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: 99px; background: var(--c-surface-2); color: var(--c-text-2); font-size: 14px; max-width: 100%; min-width: 0; }
+.aud-trigger { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: 12px; background: var(--c-surface-2); color: var(--c-text-2); font-size: 14px; max-width: 100%; min-width: 0; }
 .aud-trigger[data-popup-open] { background: var(--c-line); color: var(--c-text); }
 .aud-trigger-label { white-space: nowrap; }
 .aud-caret { display: grid; transition: transform .15s; }
@@ -645,7 +645,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   .answer { padding: 16px 18px; }
   .verdict-head { font-size: 24px; }
   .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; mask-image: none; }
-  .chip { min-height: 36px; font-size: 14px; }
+  .chip { min-height: 36px; font-size: 14px; border-radius: 12px; }
   .stats { gap: 8px; }
   .stat { padding: 10px 12px; }
   .bars li { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 12px; }
@@ -707,12 +707,12 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   .ai-side .fixes { gap: 6px; padding-left: 18px; }
   .ai-side .sparks { gap: 6px; }
   .ai-side .chips { gap: 6px; }
-  .ai-side .chip { min-height: 30px; padding: 0 11px; font-size: 13px; }
+  .ai-side .chip { min-height: 30px; padding: 0 11px; font-size: 13px; border-radius: 10px; }
   .ai-side [class*="_legend_"] > [class*="_toggle_"] { font-size: 12px; min-height: 0; padding: 2px 6px; }
   .ai-side .composer-wrap { padding: 6px 12px 14px; }
   .ai-side .upload-zone { flex-direction: column; align-items: flex-start; }
 }
-.head-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: var(--c-border); border-radius: 99px; background: var(--c-surface); color: var(--c-text-2); font-size: 14px; white-space: nowrap; }
+.head-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: var(--c-border); border-radius: 11px; background: var(--c-surface); color: var(--c-text-2); font-size: 14px; white-space: nowrap; }
 .head-btn[data-on] { background: var(--c-text); color: var(--c-bg); border-color: transparent; }
 @media (hover: hover) and (pointer: fine) { .head-btn:not([data-on]):hover:not(:disabled) { color: var(--c-text); background: var(--c-surface-2); } }
 
@@ -727,13 +727,20 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .chat-auth-card .onboard-lede { margin: 8px 0 0; color: var(--c-text-2); font-size: 15px; line-height: 1.45; }
 .chat-auth-card .auth-form { display: grid; gap: 12px; }
 .chat-auth-card .auth-form > button { width: 100%; }
+/* Buttons everywhere share the chips' corners: a radius of a third of the height. The shared (Arc) controls take
+   theirs from tokens: buttons, segmented controls and toggles from --radius-control, and the chip toggles (timeline
+   variants, share visuals) from --radius-pill, which is changed only around them so badges and meters stay round. */
+:root, [data-look] { --radius-control: 12px; }
+.tl-head, .share-field { --radius-pill: 12px; }
+.chat-auth-card button[data-slot], .chat-auth-card .auth-form button { border-radius: 15px; }
+.chat-auth-card .auth-links button { border-radius: 11px; }
 .chat-auth-card .auth-or { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--c-text-3); font-size: 12px; }
 .chat-auth-card .auth-or::before, .chat-auth-card .auth-or::after { content: ""; flex: 1; height: 1px; background: rgb(19 19 18 / .1); }
 .chat-auth-card .auth-links { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chat-auth-card .auth-foot { margin: 0; color: var(--c-text-3); font-size: 13px; line-height: 1.45; }
 
 /* ── Account: avatar and credits in a pill, opening a card ── */
-.acct-pill { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 3px; border: 1px solid rgb(19 19 18 / .1); border-radius: 99px; background: #ffffff; color: var(--c-text); cursor: pointer; font: 600 13px/1 var(--c-font); font-variant-numeric: tabular-nums; }
+.acct-pill { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 3px; border: 1px solid rgb(19 19 18 / .1); border-radius: 12px; background: #ffffff; color: var(--c-text); cursor: pointer; font: 600 13px/1 var(--c-font); font-variant-numeric: tabular-nums; }
 .acct-pill:has(.acct-pill-credits) { padding-right: 11px; }
 .acct-pill:hover { border-color: rgb(19 19 18 / .2); }
 .acct-pill[data-popup-open] { box-shadow: 0 0 0 3px rgb(232 100 44 / .18); }
@@ -762,7 +769,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .acct-meter { height: 6px; border-radius: 99px; background: rgb(19 19 18 / .08); overflow: hidden; }
 .acct-meter span { display: block; height: 100%; border-radius: inherit; background: #0d0d0d; transition: width .4s ease; }
 .acct-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--c-text-2); }
-.acct-signout { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border: 1px solid rgb(19 19 18 / .12); border-radius: 99px; background: #fff; color: var(--c-text); font: 500 14px/1 var(--c-font); cursor: pointer; }
+.acct-signout { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border: 1px solid rgb(19 19 18 / .12); border-radius: 13px; background: #fff; color: var(--c-text); font: 500 14px/1 var(--c-font); cursor: pointer; }
 .acct-signout:hover { background: #f6f6f6; }
 
 /* ── Lite (Chrome on Windows, see perf.js): no blur anywhere. With a plain white page there's nothing else to lighten. */
@@ -782,7 +789,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .share-wait { display: inline-flex; align-items: center; gap: 8px; color: var(--c-text-2); font-size: 14px; padding: 0 20px; text-align: center; }
 .share-error { margin: 0; font-size: 13px; color: #b4471c; }
 .share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.share-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 120px; height: 42px; border: 1px solid rgb(19 19 18 / .12); border-radius: 99px; background: #fff; color: var(--c-text); font: 600 14px/1 var(--c-font); cursor: pointer; }
+.share-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 120px; height: 42px; border: 1px solid rgb(19 19 18 / .12); border-radius: 14px; background: #fff; color: var(--c-text); font: 600 14px/1 var(--c-font); cursor: pointer; }
 .share-btn.primary { background: #0d0d0d; color: #fff; border-color: transparent; }
 .share-btn:disabled { opacity: .5; cursor: default; }
 
@@ -837,7 +844,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .tour-skip:hover { color: var(--c-text); text-decoration: underline; }
 .tour-skip:focus-visible, .tour-btn:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; border-radius: 8px; }
 .tour-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 99px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 12px; cursor: pointer;
   border: 1px solid rgb(19 19 18 / .12); background: #fff; color: var(--c-text); font: 600 14px/1 inherit; text-decoration: none;
 }
 .tour-btn.primary { background: var(--c-text); border-color: var(--c-text); color: #fff; }
@@ -847,14 +854,8 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 /* ── The landing page (signed out): pitch, pilot waitlist, demo, and sign-in for invited people ── */
 .land { min-height: 100dvh; display: flex; flex-direction: column; color: var(--c-text); }
 .land a { color: inherit; }
-/* The announcement bar: one line across the top, above the sticky nav (it scrolls away with the page). */
-.land-announce { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 16px;
-  background: var(--c-text); color: #fff; font-size: 13.5px; font-weight: 500; text-align: center; }
-.land-announce-dot { width: 8px; height: 8px; border-radius: 50%; background: #7fd8c6; box-shadow: 0 0 0 4px rgb(127 216 198 / .25); }
-.land-announce-link { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.land-announce-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 .land-nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 14px clamp(16px, 4vw, 40px);
-  background: rgb(255 255 255 / .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--c-line); }
+  background: rgb(255 255 255 / .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 :root[data-perf="lite"] .land-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: #ffffff; }
 .land-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 19px/1 var(--c-font-display); letter-spacing: -0.02em; text-decoration: none; }
 .land-links { display: flex; gap: 18px; margin-left: auto; font-size: 14.5px; font-weight: 500; }
@@ -862,13 +863,13 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .land-links a:hover, .land-link-btn:hover { color: var(--c-text); }
 .land-link-btn { all: unset; cursor: pointer; color: var(--c-text-2); }
 .land-link-btn:focus-visible, .land-btn:focus-visible, .land-links a:focus-visible { outline: 2px solid var(--c-text); outline-offset: 3px; border-radius: 6px; }
-.land-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 99px; cursor: pointer;
+.land-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 17px; cursor: pointer;
   border: 1px solid #e2e2e2; background: #ffffff; color: var(--c-text); font: 600 16px/1 var(--c-font); text-decoration: none; white-space: nowrap;
   transition: transform .15s, background .15s, box-shadow .15s; }
 .land-btn:hover { background: #f6f6f6; transform: translateY(-1px); }
 .land-btn.primary { background: var(--c-text); border-color: var(--c-text); color: #fff; box-shadow: 0 10px 24px -12px rgb(19 19 18 / .6); }
 .land-btn.primary:hover { background: color-mix(in oklab, var(--c-text) 85%, white); }
-.land-btn.small { height: 38px; padding: 0 16px; font-size: 14px; }
+.land-btn.small { border-radius: 13px; height: 38px; padding: 0 16px; font-size: 14px; }
 
 .land-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center;
   max-width: 1180px; margin: 0 auto; padding: clamp(36px, 7vw, 88px) clamp(16px, 4vw, 40px) clamp(40px, 6vw, 72px); }
@@ -946,7 +947,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .wl-choices { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
 .wl-choices legend { padding: 0; margin-bottom: 8px; }
 .wl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.wl-chip { position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 99px; cursor: pointer; font-size: 14px; font-weight: 500;
+.wl-chip { position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 500;
   border: 1px solid rgb(19 19 18 / .14); background: #fff; color: var(--c-text); }
 .wl-chip input { position: absolute; opacity: 0; pointer-events: none; }
 .wl-chip:has(input:focus-visible) { outline: 2px solid var(--c-text); outline-offset: 2px; }
@@ -954,7 +955,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .wl-trap { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
 .wl-error { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fdecea; color: #8a1c12; font-size: 14px; }
 .wl-fine { margin: -4px 0 0; font-size: 12.5px; color: var(--c-text-2); }
-.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 99px; cursor: pointer;
+.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 15px; cursor: pointer;
   border: 1px solid rgb(19 19 18 / .14); background: #fff; color: var(--c-text); font: 600 15px/1 var(--c-font); text-decoration: none; }
 .wl-btn.primary { background: var(--c-text); border-color: var(--c-text); color: #fff; }
 .wl-btn:disabled { opacity: .7; cursor: progress; }
@@ -964,7 +965,6 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .wl-done p { margin: 0; color: var(--c-text-2); }
 .wl-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 /* Phones: the nav's own Join button sits right under the bar, so the bar keeps to one line. */
-@media (max-width: 520px) { .land-announce-link { display: none; } }
 
 /* Admins: the pilot waitlist. A table on wide screens; one card per person on phones. */
 .acct-admin { background: var(--c-text); border-color: var(--c-text); color: #fff; }
@@ -1057,7 +1057,7 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 @media (max-width: 900px) {
   .lp { grid-template-columns: 1fr; }
   .lp-tabs { position: static; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 6px; }
-  .lp-tab { flex: none; padding: 9px 14px; border: 1px solid #e2e2e2; border-radius: 99px; align-items: center; }
+  .lp-tab { flex: none; padding: 9px 14px; border: 1px solid #e2e2e2; border-radius: 12px; align-items: center; }
   .lp-tab-text small, .lp-tab-icon { display: none; }
   .lp-tab[aria-selected="true"] { background: #0d0d0d; color: #ffffff; box-shadow: none; }
   .lp-body { padding: 12px; min-height: 0; }
@@ -1066,7 +1066,7 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 /* The landing page's timeline preview: the real results timeline, both versions stacked. */
 .lp-sub { margin: 44px 0 10px; font: var(--c-display-weight) clamp(22px, 2.6vw, 28px)/1.1 var(--c-font-display); letter-spacing: var(--c-display-spacing); }
 .lp-timeline .lp-bar { gap: 12px; }
-.lp-play { all: unset; cursor: pointer; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 99px;
+.lp-play { all: unset; cursor: pointer; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 9px;
   background: #0d0d0d; color: #fff; font-size: 12.5px; font-weight: 600; }
 .lp-play:disabled { opacity: .4; cursor: default; }
 .lp-play:focus-visible { outline: 2px solid #0d0d0d; outline-offset: 2px; }
@@ -1096,12 +1096,26 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 .cp-icon { width: .66em; height: .66em; color: #fff; }
 .cp-img { object-fit: cover; background: #f1f1f1; }
 .cp-mark { font-size: .6em; width: 1.8em; height: 1.8em; border-radius: .45em; font-weight: 800; letter-spacing: 0; }
-/* A number that changes in place: even-width digits, room kept for the longest value so the line doesn't shift. */
-.cp-count { display: inline-block; min-width: 4.6ch; text-align: right; font-variant-numeric: tabular-nums; }
+/* A number that changes in place: even-width digits, and the chip grows with it. */
+.cp-count { font-variant-numeric: tabular-nums; }
+/* One screen per section: each section (and the pilot band's stage) is at least a screen tall, its content centred,
+   so as one fades away (fadeAsYouGo in Landing.jsx) the next fills the view. */
+.land .land-section, .land-stage { min-height: calc(100svh - var(--land-chrome, 67px)); display: flex; flex-direction: column; justify-content: center;
+  box-sizing: border-box; scroll-margin-top: var(--land-chrome, 67px); will-change: opacity, transform; }
+.land-stage { padding: 24px 0; }
+.land-stage .land-pilot { margin-top: 0; margin-bottom: 0; }
+.land-hero { will-change: opacity, transform; }
+/* Scroll reveal: until the reading position reaches them, words and chips sit faint. */
+.cp[data-reveal] .cp-w { opacity: .16; transition: opacity .35s ease; }
+.cp[data-reveal] .cp-w.on { opacity: 1; }
+/* A cycling chip's new value rises into place. */
+.cp-swap { display: inline-block; animation: cp-swap .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes cp-swap { from { opacity: 0; transform: translateY(.35em); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .cp-swap { animation: none; } }
 .cp-ink, .cp-nb { white-space: nowrap; }
 .cp-ink { color: #0d0d0d; }
-.cp-avatar { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; margin-right: .18em; vertical-align: -.16em; border-radius: 50%;
-  background: #f3f3f3; overflow: hidden; }
+/* The live, animated Peek set into the line, a little larger than the letters so its face reads. */
+.cp-avatar { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; margin: -.45em -.12em -.45em -.2em; vertical-align: -.55em; }
 .cp-avatar > * { width: 100% !important; height: 100% !important; }
 .land-section .cp-label, .land-pilot .cp-label { margin: 0 0 18px; font: 700 13px/1.2 var(--c-font); letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
 .cp-section { margin-bottom: 8px; }
@@ -1109,7 +1123,9 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 .cp.cp-pilot { font-size: clamp(21px, 2.3vw, 30px); }
 .land-pitch .land-ctas { margin-top: 34px; }
 /* The hero: one centred column. */
-.land-hero:has(.cp-hero) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: clamp(44px, 9vw, 120px); }
+.land-hero:has(.cp-hero) { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; text-align: center;
+  /* The whole first screen, below the header; the next section starts below the fold. */
+  box-sizing: border-box; min-height: calc(100svh - var(--land-chrome, 67px)); padding-top: 32px; padding-bottom: 48px; }
 .land-hero .cp-hero { max-width: 980px; margin: 0 auto; text-wrap: balance; }
 .land-hero:has(.cp-hero) .land-ctas { justify-content: center; }
 .land-nav-ctas { display: flex; align-items: center; gap: 8px; }
@@ -1126,3 +1142,66 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
   .cp.cp-hero { font-size: 28px; }
   .cp.cp-pilot { font-size: 20px; }
 }
+
+/* ── Tactile: buttons are keycaps. Each sits on a 3px edge, rises a pixel under the pointer, and sinks onto its edge
+   when pressed, with a quick spring back. Chips, tabs, cards and choices give way under a press too. ── */
+.land-btn, .wl-btn {
+  --edge: #dcdcdc; --lift: 0px;
+  box-shadow: 0 calc(3px + var(--lift)) 0 0 var(--edge), 0 calc(8px + var(--lift)) 18px -10px rgb(0 0 0 / .22);
+  transform: translateY(calc(var(--lift) * -1));
+  transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), box-shadow .16s cubic-bezier(.3, 1.6, .5, 1), background .15s;
+  -webkit-tap-highlight-color: transparent; user-select: none; }
+.land-btn.primary, .wl-btn.primary { --edge: #000; background: #1a1a1a; border-color: #000;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 calc(3px + var(--lift)) 0 0 var(--edge), 0 calc(10px + var(--lift)) 22px -10px rgb(0 0 0 / .45); }
+.land-btn:hover, .wl-btn:hover:not(:disabled) { --lift: 1px; transform: translateY(-1px); }
+.land-btn.primary:hover, .wl-btn.primary:hover:not(:disabled) { background: #262626; }
+.land-btn:active, .wl-btn:active:not(:disabled), .land-btn[data-pressed], .wl-btn[data-pressed] {
+  --lift: -3px; transform: translateY(3px); transition-duration: .05s; }
+.land-btn.primary:active, .wl-btn.primary:active:not(:disabled) { background: #000; }
+
+/* The sign-in form's buttons (Arc) press the same way. */
+.land-signin button[data-slot], .land-signin .auth-form button { transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), box-shadow .16s; box-shadow: 0 3px 0 0 #000; }
+.land-signin .auth-form button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 0 #000; transition-duration: .05s; }
+
+/* Chips in the sentences: they lift and their tile tips when the pointer finds them, and squash under a press. */
+.cp-chip { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), box-shadow .22s; }
+.cp-tile { transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+@media (hover: hover) {
+  .cp-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px -8px color-mix(in oklab, var(--tile) 70%, transparent); }
+  .cp-chip:hover .cp-tile { transform: rotate(-8deg) scale(1.08); }
+}
+.cp-chip:active { transform: translateY(1px) scale(.96); transition-duration: .06s; }
+
+/* Nav links, preview tabs, plan cards and the waitlist choices. */
+.land-links a, .land-link-btn { display: inline-block; transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), color .15s; }
+.land-links a:active, .land-link-btn:active { transform: scale(.94); transition-duration: .05s; }
+.lp-tab { transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), background .15s, box-shadow .2s, border-color .15s; }
+.lp-tab:active { transform: scale(.97); transition-duration: .05s; }
+.lp-tab[aria-selected="true"] .lp-tab-icon { animation: tac-pop .32s cubic-bezier(.3, 1.8, .5, 1); }
+.lp-play { transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), background .15s; }
+.lp-play:active { transform: scale(.93); transition-duration: .05s; }
+.land-plan { transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), box-shadow .25s; }
+@media (hover: hover) { .land-plan:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -26px rgb(0 0 0 / .3); } }
+.wl-chip { transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), background .12s, color .12s, border-color .12s; user-select: none; }
+.wl-chip:active { transform: scale(.93); transition-duration: .05s; }
+.wl-chip[data-on] { animation: tac-pop .3s cubic-bezier(.3, 1.8, .5, 1); }
+.land-signin-x, .wl-x { transition: transform .16s cubic-bezier(.3, 1.6, .5, 1); }
+.land-signin-x:active, .wl-x:active { transform: scale(.88) rotate(-8deg); transition-duration: .05s; }
+@keyframes tac-pop { 0% { transform: scale(.86); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .land-btn, .wl-btn, .cp-chip, .cp-tile, .lp-tab, .land-plan, .wl-chip, .lp-play, .land-links a, .land-link-btn { transition: none !important; animation: none !important; }
+  .land-btn:hover, .wl-btn:hover, .cp-chip:hover, .land-plan:hover, .cp-chip:hover .cp-tile { transform: none !important; }
+}
+
+/* Peek in the corner (PeekCorner.jsx): fixed at the bottom left, above the page. It springs up from below the
+   edge once, stays while the hero is in view, and ducks down when it scrolls away. */
+.peek-corner { position: fixed; left: clamp(8px, 2vw, 24px); bottom: 0; z-index: 40; width: clamp(150px, 18vw, 240px); aspect-ratio: 1;
+  animation: peek-corner-in .75s cubic-bezier(.3, 1.5, .5, 1) .8s both; }
+.peek-corner .peek { width: 100%; height: 100%; display: block; }
+@media (max-width: 640px) { .peek-corner { width: 112px; left: 4px; } }
+@keyframes peek-corner-in { from { transform: translateY(110%); } to { transform: none; } }
+.peek-corner { transition: translate .35s cubic-bezier(.5, 0, .7, .4), opacity .3s; }
+.peek-corner[data-away] { translate: 0 110%; opacity: 0; pointer-events: none; transition-timing-function: cubic-bezier(.5, 0, .7, .4), ease; }
+.peek-corner:not([data-away]) { transition: translate .5s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .peek-corner { animation: none; transition: opacity .2s; } .peek-corner[data-away] { translate: none; } }

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { installTactile } from './tactile';
 import { Dialog } from '@base-ui/react/dialog';
-import { ArrowRight, PlayCircle, LogIn, X, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
+import { ArrowRight, PlayCircle, LogIn, X, Megaphone, AudioLines, Music, Mic, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
   Film, Wrench, Timer, ArrowLeftRight, TrendingDown, FileText, Gift, Palette, Tag, Briefcase, KeyRound, Coins, Vote } from 'lucide-react';
 import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
@@ -8,7 +9,15 @@ import Mascot from './Mascot';
 import WaitlistDialog from './WaitlistDialog';
 import LandingPreview from './LandingPreview';
 import ViewerCount from './ViewerCount';
-import { Prose, Chip, Ink, Avatar } from './ChipProse';
+import PeekCorner from './PeekCorner';
+import { Prose, Chip, CyclingChip } from './ChipProse';
+
+// What people can bring, cycled in the hero's first chip.
+const FORMATS = [
+  { icon: Megaphone, text: 'your ad' }, { icon: Sparkles, text: 'your creative' }, { icon: Film, text: 'your video' },
+  { icon: AudioLines, text: 'your audio' }, { icon: Music, text: 'your song' }, { icon: Mic, text: 'your podcast' },
+  { icon: FileText, text: 'your script' },
+];
 
 // Pricing: the pilot is open (invited testers get test credits); Pro and Team have no prices yet.
 const PLANS = [
@@ -34,6 +43,39 @@ const PLANS = [
 ];
 
 /**
+ * Fades each screen-sized section (the hero, each section, the pilot band) by where it sits: it comes up as it
+ * enters from below, and goes once its bottom passes into the top part of the screen. Reduced motion leaves them be.
+ */
+function fadeAsYouGo(page) {
+  if (!page || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return () => {};
+  const clamp = v => Math.min(1, Math.max(0, v));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const vh = window.innerHeight;
+    page.querySelectorAll('.land-hero, .land-section, .land-stage').forEach(el => {
+      const r = el.getBoundingClientRect();
+      // A crossfade: the old section goes as its bottom rises from 60% to 30% of the screen, while the next comes
+      // in as its top does the same, so they swap halfway and never share the screen at full strength.
+      const enter = clamp((vh * 0.6 - r.top) / (vh * 0.3));
+      const leave = clamp((r.bottom - vh * 0.3) / (vh * 0.3));
+      const o = Math.min(enter, leave);
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = o < 1 ? `translateY(${((1 - o) * (leave < enter ? -16 : 16)).toFixed(1)}px)` : '';
+      el.style.pointerEvents = o < 0.05 ? 'none' : '';
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+  update();
+  window.addEventListener('scroll', ask, { passive: true, capture: true });
+  window.addEventListener('resize', ask);
+  // The preview grows once its data loads, which moves everything below it.
+  const ro = new ResizeObserver(ask);
+  ro.observe(page);
+  return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('scroll', ask, { capture: true }); window.removeEventListener('resize', ask); };
+}
+
+/**
  * The front door: what Rewire is, a way to join the pilot waitlist, the demo, and sign-in for people already
  * invited. Signed-out visitors land here.
  */
@@ -43,13 +85,26 @@ export default function Landing() {
   const [signingIn, setSigningIn] = useState(false);
   const toSignIn = () => setSigningIn(true);
 
+  // Clicks you can hear and feel, while the landing page is up.
+  useEffect(() => installTactile(), []);
+
+  // One section at a time: as a section scrolls up and away, it fades out, so only the one being read is seen.
+  useEffect(() => fadeAsYouGo(root.current), []);
+
+  // The hero fills the first screen: tell it how tall the header is.
+  const root = useRef(null);
+  useLayoutEffect(() => {
+    const el = root.current;
+    const nav = el.querySelector('.land-nav');
+    const measure = () => el.style.setProperty('--land-chrome', `${nav.offsetHeight}px`);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <div className="land">
-      <aside className="land-announce" aria-label="Announcement">
-        <span className="land-announce-dot" aria-hidden="true" />
-        <span>Private beta · now inviting pilot testers</span>
-        <button type="button" className="land-announce-link" onClick={join}>Join the waitlist<ArrowRight size={14} aria-hidden="true" /></button>
-      </aside>
+    <div className="land" ref={root}>
       <header className="land-nav">
         <a className="land-brand" href="/" aria-label="Rewire home"><Mascot mood="idle" size={28} />rewire</a>
         <nav className="land-links" aria-label="Rewire">
@@ -68,7 +123,7 @@ export default function Landing() {
         <section className="land-hero" aria-labelledby="land-title">
           <div className="land-pitch">
             <Prose as="h1" id="land-title" className="cp-hero">
-              Hi, I’m <Ink><Avatar><Mascot mood="happy" size={40} /></Avatar>Peek.</Ink> Show me <Chip icon={Film}>your ad</Chip> and
+              Show me <CyclingChip items={FORMATS} label="your ad, creative, video, audio, song, podcast or script" /> and
               I’ll play it to <Chip icon={Users}><ViewerCount /> viewers</Chip> across <Chip icon={PieChart} tail=".">4 age groups</Chip> You’ll
               see <Chip icon={Activity}>attention</Chip> second by second, <Chip icon={Trophy}>which cut wins</Chip> and <Chip icon={Wrench} tail=",">what to change</Chip>{' '}
               before it goes live.
@@ -85,7 +140,7 @@ export default function Landing() {
 
         <section className="land-section" id="how" aria-labelledby="how-title">
           <h2 id="how-title" className="cp-label">How it works</h2>
-          <Prose className="cp-section">
+          <Prose reveal className="cp-section">
             Upload <Chip icon={UploadCloud}>a video or audio file</Chip> up to <Chip icon={Timer} tail=",">3 minutes</Chip> or <Chip icon={ArrowLeftRight}>two cuts</Chip> to
             compare. Rewire predicts how strongly <Chip icon={Users}>200 to 1,000 simulated viewers</Chip> respond <Chip icon={Activity} tail=",">every second</Chip>{' '}
             and turns it into <Chip icon={Trophy} tail=",">a verdict</Chip> <Chip icon={TrendingDown}>the dips</Chip> and <Chip icon={Lightbulb} tail=".">fixes to try</Chip>{' '}
@@ -96,7 +151,7 @@ export default function Landing() {
 
         <section className="land-section" aria-labelledby="see-title">
           <h2 id="see-title" className="cp-label">What you get</h2>
-          <Prose className="cp-section">
+          <Prose reveal className="cp-section">
             Every result comes with <Chip icon={Trophy} tail=",">a head-to-head verdict</Chip> <Chip icon={Activity} tail=",">attention by the second</Chip>{' '}
             all <Chip icon={PieChart} tail=",">4 age groups</Chip> <Chip icon={Sparkles}>8 drivers</Chip> of why it works, <Chip icon={MessageCircle}>an assistant</Chip> you
             can ask anything, and <Chip icon={Share2}>a share card</Chip> and <Chip icon={FileText}>a report</Chip> for the team.
@@ -105,7 +160,7 @@ export default function Landing() {
 
         <section className="land-section" id="pricing" aria-labelledby="pricing-title">
           <h2 id="pricing-title" className="cp-label">Pricing</h2>
-          <Prose className="cp-section cp-pricing">
+          <Prose reveal className="cp-section cp-pricing">
             Rewire is <Chip icon={Gift}>free</Chip> for pilot testers while we build it. Paid plans come later, priced
             in <Chip mark="₹">rupees</Chip> and <Chip mark="$" tail=".">dollars</Chip>{' '}
           </Prose>
@@ -128,18 +183,20 @@ export default function Landing() {
           <p className="land-plans-foot">Pilot testers hear about prices first, before anyone else.</p>
         </section>
 
-        <section className="land-pilot" aria-labelledby="pilot-title">
-          <Peek className="land-pilot-peek" size={96} state="celebrating" intro={false} />
-          <div>
-            <h2 id="pilot-title" className="cp-label">Help shape Rewire</h2>
-            <Prose className="cp-pilot">
-              We’re looking for <Chip icon={Palette} tail=",">creators</Chip> <Chip icon={Tag}>brands</Chip> and <Chip icon={Briefcase}>agencies</Chip> to
-              test Rewire on real ads. Pilot testers get <Chip icon={KeyRound} tail=",">early access</Chip> <Chip icon={Coins}>test credits</Chip> and <Chip icon={Vote}>a say</Chip> in
-              what we build next.
-            </Prose>
-          </div>
-          <button type="button" className="land-btn primary" onClick={join}>Join the waitlist<ArrowRight size={18} aria-hidden="true" /></button>
-        </section>
+        <div className="land-stage">
+          <section className="land-pilot" aria-labelledby="pilot-title">
+            <Peek className="land-pilot-peek" size={96} state="celebrating" intro={false} />
+            <div>
+              <h2 id="pilot-title" className="cp-label">Help shape Rewire</h2>
+              <Prose reveal className="cp-pilot">
+                We’re looking for <Chip icon={Palette} tail=",">creators</Chip> <Chip icon={Tag}>brands</Chip> and <Chip icon={Briefcase}>agencies</Chip> to
+                test Rewire on real ads. Pilot testers get <Chip icon={KeyRound} tail=",">early access</Chip> <Chip icon={Coins}>test credits</Chip> and <Chip icon={Vote}>a say</Chip> in
+                what we build next.
+              </Prose>
+            </div>
+            <button type="button" className="land-btn primary" onClick={join}>Join the waitlist<ArrowRight size={18} aria-hidden="true" /></button>
+          </section>
+        </div>
       </main>
 
       <footer className="land-foot">
@@ -158,6 +215,7 @@ export default function Landing() {
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>
+      <PeekCorner />
       <WaitlistDialog open={joining} onOpenChange={setJoining} />
     </div>
   );
