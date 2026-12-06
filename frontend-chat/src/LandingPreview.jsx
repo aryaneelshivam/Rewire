@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Loader2, Trophy, Zap, TrendingDown, Sparkles, Users, Waves, Wrench, Play, Pause } from 'lucide-react';
+import { ArrowRight, Loader2, Film, Star, Trophy, Zap, TrendingDown, Sparkles, Users, Waves, Wrench, Play, Pause } from 'lucide-react';
 import { ANSWERS, Verdict } from './answers';
-import { buildInsights } from './insights';
+import { buildInsights, clock, contentTime } from './insights';
+import { Prose, Chip } from './ChipProse';
 import { TimelinePreview } from './ResultsView';
 
 /**
@@ -18,6 +19,31 @@ const VIEWS = [
   { key: 'shift', icon: Waves, label: 'How does it shift?', sub: 'What pulls people in, moment by moment.' },
   { key: 'fix', icon: Wrench, label: 'What should I change?', sub: 'Specific edits to try next.' },
 ];
+
+/**
+ * The demo's result in one sentence, with its facts as chips, read from the real analysis. Before the data arrives
+ * it says what the section is.
+ */
+function DemoSentence({ ins, data }) {
+  const w = ins?.videos.find(v => v.key === ins.verdict.winner);
+  const l = w && ins.videos.find(v => v.key !== w.key);
+  if (!w) {
+    return <Prose className="cp-section">Here’s <Chip icon={Film} tail=":">a real comparison</Chip> two cuts of a snack ad, each shown to <Chip icon={Users} tail=".">200 viewers</Chip> Pick a question.</Prose>;
+  }
+  const overall = data?.ab?.overall ?? {};
+  const led = overall.cohorts_led?.[w.key] ?? 0;
+  const dip = l.dips[0];
+  const thumb = k => ins.media[k]?.thumb;
+  return (
+    <Prose className="cp-section">
+      In this real comparison, <Chip img={thumb(w.key)}>{w.name}</Chip> lands <Chip icon={Trophy}>{Math.round(ins.verdict.lead)}% stronger</Chip> than{' '}
+      <Chip img={thumb(l.key)}>{l.name}</Chip> and wins <Chip icon={Users} tail=".">{led} of {overall.cohorts ?? 4} age groups</Chip>{' '}
+      Its best moment is at <Chip icon={Star}>{clock(w.peakContent)}</Chip>
+      {dip ? <>, while {l.name} sags at <Chip icon={TrendingDown}>{clock(contentTime(dip.from))}–{clock(contentTime(dip.to))}</Chip></> : null}.
+      Pick a question.
+    </Prose>
+  );
+}
 
 export default function LandingPreview() {
   const box = useRef(null);
@@ -45,11 +71,8 @@ export default function LandingPreview() {
 
   return (
     <section className="land-section land-preview" id="preview" aria-labelledby="preview-title" ref={box}>
-      <h2 id="preview-title">See it on a real analysis</h2>
-      <p className="land-section-lede">
-        These are the charts and answers Rewire gives you, live from a finished comparison: two versions of a snack ad,
-        each shown to 200 simulated viewers. Pick a question.
-      </p>
+      <h2 id="preview-title" className="cp-label">See it on a real analysis</h2>
+      <DemoSentence ins={ins} data={data} />
       <div className="lp">
         <div className="lp-tabs" role="tablist" aria-label="Questions about the result">
           {VIEWS.map(v => {

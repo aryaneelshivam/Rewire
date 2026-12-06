@@ -1,24 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowRight, PlayCircle, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check } from 'lucide-react';
+import { ArrowRight, PlayCircle, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
+  Film, Wrench, Timer, ArrowLeftRight, TrendingDown, FileText, Gift, Palette, Tag, Briefcase, KeyRound, Coins, Vote } from 'lucide-react';
 import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
 import Mascot from './Mascot';
 import WaitlistDialog from './WaitlistDialog';
 import LandingPreview from './LandingPreview';
-
-const STEPS = [
-  { icon: UploadCloud, title: 'Upload your ad', body: 'A video or audio file, up to 3 minutes. Add a second version to compare them head to head.' },
-  { icon: Users, title: 'Rewire plays it to a simulated audience', body: 'Hundreds of simulated viewers in four age groups. Rewire predicts how strongly they respond, second by second.' },
-  { icon: Lightbulb, title: 'See what to change', body: 'A verdict in plain words, the moments where attention sags, who it suits best, and specific fixes to try.' },
-];
-const FEATURES = [
-  { icon: Trophy, title: 'Head-to-head verdict', body: 'Which version wins, by how much, and why.' },
-  { icon: Activity, title: 'Attention, second by second', body: 'The hook, the dips and the best moment, synced to your video.' },
-  { icon: PieChart, title: 'Who it lands with', body: 'Kids, Gen Z, Adults and 55+, each on their own line.' },
-  { icon: Sparkles, title: 'Why it works', body: 'Eight drivers, from payoff and story to sound and urge to act.' },
-  { icon: MessageCircle, title: 'Ask anything', body: 'An assistant that answers from every number in your analysis.' },
-  { icon: Share2, title: 'Share and report', body: 'An image card for the team chat, and a printable report.' },
-];
+import { Prose, Chip, Ink, Avatar } from './ChipProse';
 
 // Pricing: the pilot is open (invited testers get test credits); Pro and Team have no prices yet.
 const PLANS = [
@@ -74,11 +62,12 @@ export default function Landing() {
       <main>
         <section className="land-hero" aria-labelledby="land-title">
           <div className="land-pitch">
-            <h1 id="land-title">Know how your ad lands before it goes live.</h1>
-            <p className="land-lede">
-              Rewire plays your video or audio ad to a simulated audience and shows, second by second, where attention
-              rises, where it drifts, who it suits and what to change. Compare two cuts and it tells you which one wins.
-            </p>
+            <Prose as="h1" id="land-title" className="cp-hero">
+              Hi, I’m <Ink><Avatar><Mascot mood="happy" size={40} /></Avatar>Peek.</Ink> Show me <Chip icon={Film}>your ad</Chip> and
+              I’ll play it to <Chip icon={Users}>200 viewers</Chip> across <Chip icon={PieChart} tail=".">4 age groups</Chip> You’ll
+              see <Chip icon={Activity}>attention</Chip> second by second, <Chip icon={Trophy}>which cut wins</Chip> and <Chip icon={Wrench} tail=",">what to change</Chip>{' '}
+              before it goes live.
+            </Prose>
             <div className="land-ctas">
               <button type="button" className="land-btn primary" onClick={join}>Join the pilot waitlist<ArrowRight size={18} aria-hidden="true" /></button>
               <a className="land-btn" href="/demo"><PlayCircle size={18} aria-hidden="true" />View demo</a>
@@ -95,42 +84,31 @@ export default function Landing() {
         </section>
 
         <section className="land-section" id="how" aria-labelledby="how-title">
-          <h2 id="how-title">How it works</h2>
-          <ol className="land-steps">
-            {STEPS.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <li key={s.title} className="land-card">
-                  <span className="land-step-num">{i + 1}</span>
-                  <span className="land-icon"><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                </li>
-              );
-            })}
-          </ol>
+          <h2 id="how-title" className="cp-label">How it works</h2>
+          <Prose className="cp-section">
+            Upload <Chip icon={UploadCloud}>a video or audio file</Chip> up to <Chip icon={Timer} tail=",">3 minutes</Chip> or <Chip icon={ArrowLeftRight}>two cuts</Chip> to
+            compare. Rewire predicts how strongly <Chip icon={Users}>200 to 1,000 simulated viewers</Chip> respond <Chip icon={Activity} tail=",">every second</Chip>{' '}
+            and turns it into <Chip icon={Trophy} tail=",">a verdict</Chip> <Chip icon={TrendingDown}>the dips</Chip> and <Chip icon={Lightbulb} tail=".">fixes to try</Chip>{' '}
+          </Prose>
         </section>
 
         <LandingPreview />
 
         <section className="land-section" aria-labelledby="see-title">
-          <h2 id="see-title">What you get</h2>
-          <ul className="land-features">
-            {FEATURES.map(f => {
-              const Icon = f.icon;
-              return (
-                <li key={f.title} className="land-feature">
-                  <span className="land-icon"><Icon size={18} strokeWidth={1.75} aria-hidden="true" /></span>
-                  <div><h3>{f.title}</h3><p>{f.body}</p></div>
-                </li>
-              );
-            })}
-          </ul>
+          <h2 id="see-title" className="cp-label">What you get</h2>
+          <Prose className="cp-section">
+            Every result comes with <Chip icon={Trophy} tail=",">a head-to-head verdict</Chip> <Chip icon={Activity} tail=",">attention by the second</Chip>{' '}
+            all <Chip icon={PieChart} tail=",">4 age groups</Chip> <Chip icon={Sparkles}>8 drivers</Chip> of why it works, <Chip icon={MessageCircle}>an assistant</Chip> you
+            can ask anything, and <Chip icon={Share2}>a share card</Chip> and <Chip icon={FileText}>a report</Chip> for the team.
+          </Prose>
         </section>
 
         <section className="land-section" id="pricing" aria-labelledby="pricing-title">
-          <h2 id="pricing-title">Pricing</h2>
-          <p className="land-section-lede">Rewire is free for pilot testers while we build it. Paid plans come later, priced in rupees and dollars.</p>
+          <h2 id="pricing-title" className="cp-label">Pricing</h2>
+          <Prose className="cp-section cp-pricing">
+            Rewire is <Chip icon={Gift}>free</Chip> for pilot testers while we build it. Paid plans come later, priced
+            in <Chip mark="₹">rupees</Chip> and <Chip mark="$" tail=".">dollars</Chip>{' '}
+          </Prose>
           <ul className="land-plans">
             {PLANS.map(plan => (
               <li key={plan.id} className="land-plan" data-open={plan.badge ? true : undefined} aria-labelledby={`plan-${plan.id}`}>
@@ -153,11 +131,12 @@ export default function Landing() {
         <section className="land-pilot" aria-labelledby="pilot-title">
           <Peek className="land-pilot-peek" size={96} state="celebrating" intro={false} />
           <div>
-            <h2 id="pilot-title">Help shape Rewire</h2>
-            <p>
-              We’re looking for creators, brands and agencies to test Rewire on real ads and tell us what works.
-              Pilot testers get early access, test credits for their own ads, and a say in what we build next.
-            </p>
+            <h2 id="pilot-title" className="cp-label">Help shape Rewire</h2>
+            <Prose className="cp-pilot">
+              We’re looking for <Chip icon={Palette} tail=",">creators</Chip> <Chip icon={Tag}>brands</Chip> and <Chip icon={Briefcase}>agencies</Chip> to
+              test Rewire on real ads. Pilot testers get <Chip icon={KeyRound} tail=",">early access</Chip> <Chip icon={Coins}>test credits</Chip> and <Chip icon={Vote}>a say</Chip> in
+              what we build next.
+            </Prose>
           </div>
           <button type="button" className="land-btn primary" onClick={join}>Join the waitlist<ArrowRight size={18} aria-hidden="true" /></button>
         </section>

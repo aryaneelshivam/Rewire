@@ -1075,3 +1075,32 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 @media (max-width: 900px) { .lp-timeline-body { padding: 4px 10px 12px; } }
 /* No player beside this timeline, so the version "in player" isn't marked (the winner still is). */
 .lp-timeline .tl-label-note + .tl-label-note { display: none; }
+
+/* Chip prose (ChipProse.jsx): big, soft-grey sentences with the facts set in as ink pills. The grey stays at
+   3.5:1 or better on white, which large bold text needs. */
+.cp { margin: 0; max-width: 1040px; color: #858585; font: 600 clamp(25px, 3.2vw, 42px)/1.42 var(--c-font-display, var(--c-font));
+  letter-spacing: -0.022em; text-wrap: pretty; }
+.cp.cp-hero { font-size: clamp(28px, 3vw, 44px); line-height: 1.4; letter-spacing: -0.028em; }
+.cp-chip { display: inline-flex; align-items: center; gap: .3em; vertical-align: .06em; padding: 0 .4em .02em .3em; margin: .04em 0;
+  border: 1.5px solid #e2e2e2; border-radius: 999px; background: #fff; color: #0d0d0d; line-height: 1.12; white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+.cp-icon { width: .78em; height: .78em; flex: none; color: #0d0d0d; }
+.cp-img { width: 1.02em; height: 1.02em; flex: none; border-radius: 50%; object-fit: cover; background: #f1f1f1; }
+.cp-mark { display: inline-grid; place-items: center; width: 1.02em; height: 1.02em; flex: none; border-radius: 50%; background: #0d0d0d; color: #fff;
+  font-size: .62em; font-weight: 700; letter-spacing: 0; }
+.cp-ink, .cp-nb { white-space: nowrap; }
+.cp-ink { color: #0d0d0d; }
+.cp-avatar { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; margin-right: .18em; vertical-align: -.16em; border-radius: 50%;
+  background: #f3f3f3; overflow: hidden; }
+.cp-avatar > * { width: 100% !important; height: 100% !important; }
+.land-section .cp-label, .land-pilot .cp-label { margin: 0 0 18px; font: 700 13px/1.2 var(--c-font); letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
+.cp-section { margin-bottom: 8px; }
+.land-section .cp-section + .land-plans { margin-top: 30px; }
+.cp.cp-pilot { font-size: clamp(21px, 2.3vw, 30px); }
+.land-pitch .land-ctas { margin-top: 34px; }
+@media (min-width: 901px) { .land-hero:has(.cp-hero) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .cp { font-size: 23px; line-height: 1.45; }
+  .cp.cp-hero { font-size: 28px; }
+  .cp.cp-pilot { font-size: 20px; }
+}
