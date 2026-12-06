@@ -7,6 +7,7 @@ import Peek from './Peek';
 import Mascot from './Mascot';
 import WaitlistDialog from './WaitlistDialog';
 import LandingPreview from './LandingPreview';
+import ViewerCount from './ViewerCount';
 import { Prose, Chip, Ink, Avatar } from './ChipProse';
 
 // Pricing: the pilot is open (invited testers get test credits); Pro and Team have no prices yet.
@@ -68,7 +69,7 @@ export default function Landing() {
           <div className="land-pitch">
             <Prose as="h1" id="land-title" className="cp-hero">
               Hi, I’m <Ink><Avatar><Mascot mood="happy" size={40} /></Avatar>Peek.</Ink> Show me <Chip icon={Film}>your ad</Chip> and
-              I’ll play it to <Chip icon={Users}>200 viewers</Chip> across <Chip icon={PieChart} tail=".">4 age groups</Chip> You’ll
+              I’ll play it to <Chip icon={Users}><ViewerCount /> viewers</Chip> across <Chip icon={PieChart} tail=".">4 age groups</Chip> You’ll
               see <Chip icon={Activity}>attention</Chip> second by second, <Chip icon={Trophy}>which cut wins</Chip> and <Chip icon={Wrench} tail=",">what to change</Chip>{' '}
               before it goes live.
             </Prose>

@@ -1096,6 +1096,8 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 .cp-icon { width: .66em; height: .66em; color: #fff; }
 .cp-img { object-fit: cover; background: #f1f1f1; }
 .cp-mark { font-size: .6em; width: 1.8em; height: 1.8em; border-radius: .45em; font-weight: 800; letter-spacing: 0; }
+/* A number that changes in place: even-width digits, room kept for the longest value so the line doesn't shift. */
+.cp-count { display: inline-block; min-width: 4.6ch; text-align: right; font-variant-numeric: tabular-nums; }
 .cp-ink, .cp-nb { white-space: nowrap; }
 .cp-ink { color: #0d0d0d; }
 .cp-avatar { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; margin-right: .18em; vertical-align: -.16em; border-radius: 50%;
