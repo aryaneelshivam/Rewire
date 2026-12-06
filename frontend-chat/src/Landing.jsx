@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight, PlayCircle, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
+import { Dialog } from '@base-ui/react/dialog';
+import { ArrowRight, PlayCircle, LogIn, X, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
   Film, Wrench, Timer, ArrowLeftRight, TrendingDown, FileText, Gift, Palette, Tag, Briefcase, KeyRound, Coins, Vote } from 'lucide-react';
 import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
@@ -38,7 +39,8 @@ const PLANS = [
 export default function Landing() {
   const [joining, setJoining] = useState(false);
   const join = () => setJoining(true);
-  const toSignIn = () => document.getElementById('signin')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const [signingIn, setSigningIn] = useState(false);
+  const toSignIn = () => setSigningIn(true);
 
   return (
     <div className="land">
@@ -54,9 +56,11 @@ export default function Landing() {
           <a href="#preview">Preview</a>
           <a href="#pricing">Pricing</a>
           <a href="/demo">Demo</a>
-          <button type="button" className="land-link-btn" onClick={toSignIn}>Sign in</button>
         </nav>
-        <button type="button" className="land-btn primary small" onClick={join}>Join the waitlist</button>
+        <div className="land-nav-ctas">
+          <button type="button" className="land-btn small" onClick={toSignIn}><LogIn size={15} aria-hidden="true" />Sign in</button>
+          <button type="button" className="land-btn primary small" onClick={join}>Join the waitlist</button>
+        </div>
       </header>
 
       <main>
@@ -71,16 +75,11 @@ export default function Landing() {
             <div className="land-ctas">
               <button type="button" className="land-btn primary" onClick={join}>Join the pilot waitlist<ArrowRight size={18} aria-hidden="true" /></button>
               <a className="land-btn" href="/demo"><PlayCircle size={18} aria-hidden="true" />View demo</a>
+              <button type="button" className="land-btn" onClick={toSignIn}><LogIn size={18} aria-hidden="true" />Sign in</button>
             </div>
-            <p className="land-note">No sign-in needed for the demo: a finished comparison, with a guided tour.</p>
+            <p className="land-note">No sign-in needed for the demo. Sign in if you’ve been invited to the pilot.</p>
           </div>
 
-          <div className="land-side" id="signin">
-            <Peek className="land-peek" size={118} state="idle" />
-            <p className="land-side-label">Already invited?</p>
-            <div className="chat-auth-card"><SignInScreen focusEmail={false} /></div>
-            <p className="land-side-foot">Not invited yet? <button type="button" className="land-link-btn strong" onClick={join}>Join the pilot waitlist</button></p>
-          </div>
         </section>
 
         <section className="land-section" id="how" aria-labelledby="how-title">
@@ -147,6 +146,17 @@ export default function Landing() {
         <p className="land-foot-links"><a href="#pricing">Pricing</a><a href="/demo">Demo</a><button type="button" className="land-link-btn" onClick={toSignIn}>Sign in</button><button type="button" className="land-link-btn" onClick={join}>Join the waitlist</button></p>
       </footer>
 
+      <Dialog.Root open={signingIn} onOpenChange={setSigningIn}>
+        <Dialog.Portal>
+          <Dialog.Backdrop className="share-backdrop" />
+          <Dialog.Popup className="land-signin" aria-label="Sign in to Rewire">
+            <Dialog.Close className="icon-btn land-signin-x" aria-label="Close"><X size={18} /></Dialog.Close>
+            <Peek className="land-peek" size={96} state="idle" intro={false} />
+            <div className="chat-auth-card"><SignInScreen /></div>
+            <p className="land-side-foot">Not invited yet? <button type="button" className="land-link-btn strong" onClick={() => { setSigningIn(false); join(); }}>Join the pilot waitlist</button></p>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
       <WaitlistDialog open={joining} onOpenChange={setJoining} />
     </div>
   );

@@ -1080,14 +1080,22 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
    3.5:1 or better on white, which large bold text needs. */
 .cp { margin: 0; max-width: 1040px; color: #858585; font: 600 clamp(25px, 3.2vw, 42px)/1.42 var(--c-font-display, var(--c-font));
   letter-spacing: -0.022em; text-wrap: pretty; }
-.cp.cp-hero { font-size: clamp(28px, 3vw, 44px); line-height: 1.4; letter-spacing: -0.028em; }
-.cp-chip { display: inline-flex; align-items: center; gap: .3em; vertical-align: .06em; padding: 0 .4em .02em .3em; margin: .04em 0;
-  border: 1.5px solid #e2e2e2; border-radius: 999px; background: #fff; color: #0d0d0d; line-height: 1.12; white-space: nowrap;
-  box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
-.cp-icon { width: .78em; height: .78em; flex: none; color: #0d0d0d; }
-.cp-img { width: 1.02em; height: 1.02em; flex: none; border-radius: 50%; object-fit: cover; background: #f1f1f1; }
-.cp-mark { display: inline-grid; place-items: center; width: 1.02em; height: 1.02em; flex: none; border-radius: 50%; background: #0d0d0d; color: #fff;
-  font-size: .62em; font-weight: 700; letter-spacing: 0; }
+.cp.cp-hero { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.34; letter-spacing: -0.028em; }
+.cp-chip { --tile: #3478f6; --tint: #e7effd; --ink: #1d5fd6;
+  display: inline-flex; align-items: center; gap: .26em; vertical-align: .04em; padding: .08em .36em .08em .14em; margin: .05em 0;
+  border-radius: .42em; background: var(--tint); color: var(--ink); line-height: 1.1; white-space: nowrap; }
+.cp-chip[data-tone="orange"] { --tile: #f57c1f; --tint: #feeee1; --ink: #b9540a; }
+.cp-chip[data-tone="green"]  { --tile: #23a55a; --tint: #e2f5e9; --ink: #157a3e; }
+.cp-chip[data-tone="purple"] { --tile: #8b5cf6; --tint: #efe9fe; --ink: #6a3cd6; }
+.cp-chip[data-tone="red"]    { --tile: #ec4040; --tint: #fde7e7; --ink: #c02727; }
+.cp-chip[data-tone="teal"]   { --tile: #12a89a; --tint: #ddf4f1; --ink: #0b766c; }
+.cp-chip[data-tone="pink"]   { --tile: #e8458f; --tint: #fde6f0; --ink: #bb1f66; }
+.cp-chip[data-tone="yellow"] { --tile: #f2b705; --tint: #fdf3d3; --ink: #946a00; }
+.cp-tile { display: inline-grid; place-items: center; flex: none; width: 1.08em; height: 1.08em; border-radius: .27em; background: var(--tile); color: #fff;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / .12); }
+.cp-icon { width: .66em; height: .66em; color: #fff; }
+.cp-img { object-fit: cover; background: #f1f1f1; }
+.cp-mark { font-size: .6em; width: 1.8em; height: 1.8em; border-radius: .45em; font-weight: 800; letter-spacing: 0; }
 .cp-ink, .cp-nb { white-space: nowrap; }
 .cp-ink { color: #0d0d0d; }
 .cp-avatar { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; margin-right: .18em; vertical-align: -.16em; border-radius: 50%;
@@ -1098,7 +1106,19 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 .land-section .cp-section + .land-plans { margin-top: 30px; }
 .cp.cp-pilot { font-size: clamp(21px, 2.3vw, 30px); }
 .land-pitch .land-ctas { margin-top: 34px; }
-@media (min-width: 901px) { .land-hero:has(.cp-hero) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+/* The hero: one centred column. */
+.land-hero:has(.cp-hero) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: clamp(44px, 9vw, 120px); }
+.land-hero .cp-hero { max-width: 980px; margin: 0 auto; text-wrap: balance; }
+.land-hero:has(.cp-hero) .land-ctas { justify-content: center; }
+.land-nav-ctas { display: flex; align-items: center; gap: 8px; }
+.land-signin { position: fixed; z-index: 71; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px); overflow: auto; box-sizing: border-box; display: grid; justify-items: center; gap: 6px; padding: 22px 18px 20px;
+  border-radius: 24px; background: #fff; box-shadow: 0 24px 80px rgb(0 0 0 / .18); outline: none; }
+.land-signin .chat-auth-card { width: 100%; }
+.land-signin .chat-auth-card { border: 0; box-shadow: none; padding: 4px 6px 6px; }
+.land-signin .auth-foot { display: none; }
+.land-signin-x { position: absolute; top: 12px; right: 12px; }
+@media (max-width: 480px) { .land-nav-ctas .land-btn:not(.primary) { padding: 0 12px; } }
 @media (max-width: 640px) {
   .cp { font-size: 23px; line-height: 1.45; }
   .cp.cp-hero { font-size: 28px; }
