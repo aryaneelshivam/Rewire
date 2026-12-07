@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { installTactile } from './tactile';
 import { Dialog } from '@base-ui/react/dialog';
 import { ArrowRight, PlayCircle, LogIn, X, Megaphone, AudioLines, Music, Mic, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
-  Film, Wrench, Timer, ArrowLeftRight, TrendingDown, FileText, Gift, Palette, Tag, Briefcase, KeyRound, Coins, Vote } from 'lucide-react';
+  Film, Timer, ArrowLeftRight, TrendingDown, FileText, Gift, Palette, Tag, Briefcase, KeyRound, Coins, Vote } from 'lucide-react';
 import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
 import Mascot from './Mascot';
@@ -10,11 +10,12 @@ import WaitlistDialog from './WaitlistDialog';
 import LandingPreview from './LandingPreview';
 import ViewerCount from './ViewerCount';
 import PeekCorner from './PeekCorner';
+import Stickers from './Stickers';
 import { Prose, Chip, CyclingChip } from './ChipProse';
 
 // What people can bring, cycled in the hero's first chip.
 const FORMATS = [
-  { icon: Megaphone, text: 'your ad' }, { icon: Sparkles, text: 'your creative' }, { icon: Film, text: 'your video' },
+  { icon: Megaphone, text: 'your advert' }, { icon: Sparkles, text: 'your creative' }, { icon: Film, text: 'your video' },
   { icon: AudioLines, text: 'your audio' }, { icon: Music, text: 'your song' }, { icon: Mic, text: 'your podcast' },
   { icon: FileText, text: 'your script' },
 ];
@@ -121,12 +122,16 @@ export default function Landing() {
 
       <main>
         <section className="land-hero" aria-labelledby="land-title">
+          <Stickers />
           <div className="land-pitch">
             <Prose as="h1" id="land-title" className="cp-hero">
-              Show me <CyclingChip items={FORMATS} label="your ad, creative, video, audio, song, podcast or script" /> and
-              I’ll play it to <Chip icon={Users}><ViewerCount /> viewers</Chip> across <Chip icon={PieChart} tail=".">4 age groups</Chip> You’ll
-              see <Chip icon={Activity}>attention</Chip> second by second, <Chip icon={Trophy}>which cut wins</Chip> and <Chip icon={Wrench} tail=",">what to change</Chip>{' '}
-              before it goes live.
+              {/* Fixed line breaks (three lines on wide screens, four on phones), each run kept unbroken, so as the
+                  chips grow and shrink, their lines stretch in place and no word hops to another line. */}
+              <span className="cp-seg">Show me <CyclingChip items={FORMATS} label="your advert, creative, video, audio, song, podcast or script" /></span>
+              {' '}<br className="cp-br-n" /><span className="cp-seg">and</span>{' '}<br className="cp-br-w" />
+              <span className="cp-seg">I’ll play it to</span>{' '}<br className="cp-br-n" />
+              <span className="cp-seg"><Chip icon={Users} tail=","><ViewerCount /> viewers</Chip> then</span>{' '}<br />
+              <span className="cp-seg">tell you <Chip icon={Trophy} tail=".">which cut wins</Chip></span>
             </Prose>
             <div className="land-ctas">
               <button type="button" className="land-btn primary" onClick={join}>Join the pilot waitlist<ArrowRight size={18} aria-hidden="true" /></button>

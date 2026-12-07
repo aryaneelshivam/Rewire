@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { VIEWERS } from './audience';
+import { EaseWidth } from './ChipProse';
 
 const SIZES = [];
 for (let n = VIEWERS.min; n <= VIEWERS.max; n += VIEWERS.step) SIZES.push(n);
@@ -38,7 +39,7 @@ export default function ViewerCount() {
   }, []);
   return (
     <>
-      <span className="cp-count" aria-hidden="true">{fmt(n)}</span>
+      <EaseWidth aria-hidden="true"><span className="cp-count">{fmt(n)}</span></EaseWidth>
       <span className="sr-only">{fmt(SIZES[0])} to {fmt(SIZES.at(-1))}</span>
     </>
   );

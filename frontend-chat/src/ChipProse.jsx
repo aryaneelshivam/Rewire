@@ -1,4 +1,4 @@
-import React, { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
+import React, { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Sentence-led text with the key facts set as chips: large prose, and inside it tinted pills, each led by a small
@@ -77,6 +77,18 @@ export function Chip({ icon: Icon, img, mark, children, tone = 'blue', tail }) {
   return tail ? <span className="cp-nb">{pill}{tail}</span> : pill;
 }
 
+/**
+ * Text whose width changes (a cycling word, a counting number): the box eases to each new width, so the words after
+ * it glide rather than jump.
+ */
+export function EaseWidth({ children, ...rest }) {
+  const box = useRef(null);
+  const fit = () => { const b = box.current; if (b?.firstElementChild) b.style.width = `${b.firstElementChild.offsetWidth}px`; };
+  useLayoutEffect(fit);   // after every change of text
+  useEffect(() => { addEventListener('resize', fit); return () => removeEventListener('resize', fit); }, []);
+  return <span ref={box} className="cp-ease" {...rest}><span className="cp-ease-in">{children}</span></span>;
+}
+
 /** Words that stand out in ink without a pill, like a name. */
 export const Ink = ({ children }) => <span className="cp-ink">{children}</span>;
 
@@ -98,7 +110,7 @@ export function CyclingChip({ items, label, every = 1800, tone = 'blue' }) {
   return (
     <span className="cp-chip cp-cycle" data-tone={tone}>
       <span className="cp-tile" aria-hidden="true"><Icon key={i} className="cp-icon cp-swap" strokeWidth={2.4} /></span>
-      <span key={i} className="cp-swap" aria-hidden="true">{text}</span>
+      <EaseWidth aria-hidden="true"><span key={i} className="cp-swap">{text}</span></EaseWidth>
       <span className="sr-only">{label}</span>
     </span>
   );

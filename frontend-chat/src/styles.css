@@ -1109,6 +1109,13 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 .cp[data-reveal] .cp-w { opacity: .16; transition: opacity .35s ease; }
 .cp[data-reveal] .cp-w.on { opacity: 1; }
 /* A cycling chip's new value rises into place. */
+.cp-seg { white-space: nowrap; }
+.cp br.cp-br-n { display: none; }
+@media (max-width: 600px) { .cp br.cp-br-n { display: inline; } .cp br.cp-br-w { display: none; } }
+.cp-ease { display: inline-block; white-space: nowrap; text-align: left; overflow-x: clip; overflow-y: visible;
+  transition: width .5s cubic-bezier(.65, 0, .35, 1); }
+.cp-ease-in { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .cp-ease { transition: none; } }
 .cp-swap { display: inline-block; animation: cp-swap .38s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes cp-swap { from { opacity: 0; transform: translateY(.35em); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .cp-swap { animation: none; } }
@@ -1139,7 +1146,7 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 @media (max-width: 480px) { .land-nav-ctas .land-btn:not(.primary) { padding: 0 12px; } }
 @media (max-width: 640px) {
   .cp { font-size: 23px; line-height: 1.45; }
-  .cp.cp-hero { font-size: 28px; }
+  .cp.cp-hero { font-size: clamp(21px, 7vw, 28px); }
   .cp.cp-pilot { font-size: 20px; }
 }
 
@@ -1205,3 +1212,55 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
 .peek-corner[data-away] { translate: 0 110%; opacity: 0; pointer-events: none; transition-timing-function: cubic-bezier(.5, 0, .7, .4), ease; }
 .peek-corner:not([data-away]) { transition: translate .5s cubic-bezier(.3, 1.5, .5, 1), opacity .2s; }
 @media (prefers-reduced-motion: reduce) { .peek-corner { animation: none; transition: opacity .2s; } .peek-corner[data-away] { translate: none; } }
+
+/* ── Stickers (Stickers.jsx): die-cut graphics around the hero. The white edge is a ring of hard drop-shadows that
+   follows each shape, then a soft shadow lifts it off the page. ── */
+.land-hero:has(.stickers) { position: relative; }
+.land-hero .land-pitch { position: relative; z-index: 1; }
+.stickers { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: 0; pointer-events: none; overflow: hidden; }
+/* The hero's box is narrower than the page; the stickers span the whole width so they can sit in the side margins. */
+body:has(.stickers) { overflow-x: clip; }
+.stk { position: absolute; left: var(--l); right: var(--r); top: var(--t); width: var(--w); pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  rotate: var(--rot); animation: stk-in .55s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.35s + var(--i) * .09s);
+  transition: scale .2s cubic-bezier(.3, 1.6, .5, 1), rotate .25s cubic-bezier(.3, 1.6, .5, 1); }
+.stk-art { --e: 4px;
+  filter: drop-shadow(var(--e) 0 0 #fff) drop-shadow(calc(var(--e) * -1) 0 0 #fff) drop-shadow(0 var(--e) 0 #fff) drop-shadow(0 calc(var(--e) * -1) 0 #fff)
+    drop-shadow(0 6px 10px rgb(0 0 0 / .16)) drop-shadow(0 1px 2px rgb(0 0 0 / .12)); }
+@media (hover: hover) { .stk:hover { scale: 1.07; rotate: calc(var(--rot) * .6); } }
+.stk[data-held] { cursor: grabbing; scale: 1.12; rotate: calc(var(--rot) * .4); z-index: 2; }
+.stk[data-held] .stk-art { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+  drop-shadow(0 18px 22px rgb(0 0 0 / .22)); }
+@keyframes stk-in { from { opacity: 0; scale: .3; rotate: calc(var(--rot) - 30deg); } to { opacity: 1; scale: 1; rotate: var(--rot); } }
+.stk-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.stk-card { width: 100%; overflow: hidden; border-radius: 12px; background: #fff; }
+.stk-tag-head { display: flex; flex-direction: column; align-items: center; padding: 6px 8px 5px; background: #e8402f; color: #fff; line-height: 1; }
+.stk-tag-head b { font: 900 clamp(15px, 1.5vw, 21px)/1 var(--c-font); letter-spacing: .06em; }
+.stk-tag-head span { font: 700 clamp(8px, .7vw, 10px)/1.2 var(--c-font); letter-spacing: .2em; }
+.stk-tag-body { padding: 9px 8px 11px; text-align: center; color: #1d2bd6; font: 400 clamp(17px, 1.7vw, 24px)/1 "Bradley Hand", "Marker Felt", "Segoe Print", cursive; }
+
+
+.stk-pointer { display: flex; align-items: flex-start; gap: 2px; }
+.stk-cursor-arrow { width: clamp(18px, 1.7vw, 24px); flex: none; }
+.stk-cursor-pill { margin-top: clamp(14px, 1.4vw, 20px); padding: .45em .9em; border: 2.5px solid #111; border-radius: 999px; background: #fff; color: #111;
+  font: 600 clamp(13px, 1.2vw, 17px)/1 var(--c-font); white-space: nowrap; }
+
+.stk-burst-big { font: 900 22px/1 var(--c-font); fill: #111; letter-spacing: -.02em; }
+.stk-burst-small { font: 800 8.5px/1 var(--c-font); fill: #111; letter-spacing: .12em; }
+
+/* Room for stickers only where the margins allow; fewer on smaller screens, none on phones. */
+@media (min-width: 1121px) and (max-width: 1360px) { .stk-eyes { display: none; } }
+/* Narrower: the side margins are gone, so the stickers move to the bands above the sentence and below the buttons. */
+@media (max-width: 1120px) {
+  .stk { left: var(--nl); right: var(--nr); top: var(--nt); bottom: var(--nb); width: var(--nw); }
+  .stk[data-wide-only] { display: none; }
+  .stk-tag-head b { font-size: 14px; } .stk-tag-head span { font-size: 7px; } .stk-tag-body { font-size: 16px; }
+}
+/* Phones: the bands are thin, so three small ones in the corners. */
+@media (max-width: 600px) {
+  .stk-heart, .stk-eyes, .stk-flame { display: none; }
+  .stk-tag { width: 74px; top: 4px; } .stk-burst { width: 60px; top: 2px; }
+  .stk-tag-head { padding: 4px 6px 3px; } .stk-tag-head b { font-size: 11px; } .stk-tag-head span { font-size: 6px; }
+  .stk-tag-body { padding: 6px 4px 7px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .stk { animation: none; transition: none; } }
