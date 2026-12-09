@@ -11,7 +11,14 @@ import LandingPreview from './LandingPreview';
 import ViewerCount from './ViewerCount';
 import PeekCorner from './PeekCorner';
 import CornerShapes from './CornerShapes';
+import WalkthroughVideo from './WalkthroughVideo';
 import { Switch, Jelly, Clip, CycleWord } from './HeroObjects';
+import { Words, Pop, useSpringPointer } from './HeroMotion';
+const EDITOR_MARKS = [
+  { name: 'Premiere Pro', mark: 'Pr', bg: '#00005b', fg: '#9999ff' },
+  { name: 'After Effects', mark: 'Ae', bg: '#00005b', fg: '#d291ff' },
+  { name: 'DaVinci Resolve', mark: 'Re', bg: '#1d1d1f', fg: '#ff9a3c' },
+];
 const HERO_WORDS = ['advert', 'podcast', 'video', 'song', 'audio', 'script', 'creative'];
 import { Prose, Chip, CyclingChip } from './ChipProse';
 
@@ -93,6 +100,8 @@ export default function Landing() {
 
   // One section at a time: as a section scrolls up and away, it fades out, so only the one being read is seen.
   useEffect(() => fadeAsYouGo(root.current), []);
+  const hero = useRef(null);
+  useSpringPointer(hero);
 
   // The hero fills the first screen: tell it how tall the header is.
   const root = useRef(null);
@@ -112,6 +121,7 @@ export default function Landing() {
         <a className="land-brand" href="/" aria-label="Rewire home"><Mascot mood="idle" size={28} />rewire</a>
         <nav className="land-links" aria-label="Rewire">
           <a href="#how">How it works</a>
+          <a href="#walkthrough">Walkthrough</a>
           <a href="#preview">Preview</a>
           <a href="#pricing">Pricing</a>
           <a href="/demo">Demo</a>
@@ -123,14 +133,14 @@ export default function Landing() {
       </header>
 
       <main>
-        <section className="land-hero" aria-labelledby="land-title">
+        <section className="land-hero hm" ref={hero} aria-labelledby="land-title">
           <CornerShapes />
           <div className="land-pitch">
             {/* Plain grey words with small tactile objects set between them, and a quiet italic line under. */}
             <h1 id="land-title" className="cp-hero ho-hero">
-              <span className="ho-line">Show me your <Switch /> <CycleWord words={HERO_WORDS} className="ho-word-a" /></span>{' '}
-              <span className="ho-line">I’ll play it to <Jelly /> <span className="ho-word ho-word-b"><ViewerCount /> viewers</span></span>{' '}
-              <span className="ho-line">and tell you which <span className="ho-nb">cut <Clip /> wins</span></span>
+              <span className="ho-line"><Words text="Show me your" /> <Pop i={3}><Switch /></Pop> <Pop i={4}><CycleWord words={HERO_WORDS} className="ho-word-a" /></Pop></span>{' '}
+              <span className="ho-line"><Words text="I’ll play it to" from={5} /> <Pop i={9}><Jelly /></Pop> <Pop i={10}><span className="ho-word ho-word-b"><ViewerCount /> viewers</span></Pop></span>{' '}
+              <span className="ho-line"><Words text="and tell you which" from={11} /> <span className="ho-nb"><Words text="cut" from={15} /> <Pop i={16}><Clip /></Pop> <Words text="wins" from={17} /></span></span>
             </h1>
             <p className="ho-aside">and what to change, before it goes live.</p>
             <div className="land-ctas">
@@ -139,6 +149,15 @@ export default function Landing() {
               <button type="button" className="land-btn" data-tone="mint" onClick={toSignIn}><LogIn size={18} aria-hidden="true" />Sign in</button>
             </div>
             <p className="land-note">No sign-in needed for the demo. Sign in if you’ve been invited to the pilot.</p>
+            {/* The editors a result exports to, with Rewire's notes as timeline markers (see premiere.js). */}
+            <div className="land-editors" aria-label="Exports to Adobe Premiere Pro, Adobe After Effects and DaVinci Resolve">
+              <span className="land-editors-label">Export your analysis to</span>
+              {EDITOR_MARKS.map(e => (
+                <span key={e.name} className="land-editor" aria-hidden="true">
+                  <span className="land-editor-mark" style={{ background: e.bg, color: e.fg }}>{e.mark}</span>{e.name}
+                </span>
+              ))}
+            </div>
           </div>
 
         </section>
@@ -150,6 +169,12 @@ export default function Landing() {
             compare. Rewire predicts how strongly <Chip icon={Users}>200 to 1,000 simulated viewers</Chip> respond <Chip icon={Activity} tail=",">every second</Chip>{' '}
             and turns it into <Chip icon={Trophy} tail=",">a verdict</Chip> <Chip icon={TrendingDown}>the dips</Chip> and <Chip icon={Lightbulb} tail=".">fixes to try</Chip>{' '}
           </Prose>
+        </section>
+
+        <section className="land-section land-walk" id="walkthrough" aria-labelledby="walk-title">
+          <h2 id="walk-title" className="cp-label">Walkthrough</h2>
+          <p className="land-walk-lede">Sign in, drop in two cuts, get the verdict, and open the notes in your editor. The whole journey, end to end.</p>
+          <WalkthroughVideo />
         </section>
 
         <LandingPreview />

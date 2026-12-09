@@ -13,6 +13,8 @@ import StartScreen from './StartScreen';
 import AccountMenu from './AccountMenu';
 import ShareDialog from './ShareDialog';
 import { openReport } from './report';
+import { exportForEditor } from './premiere';
+import ExportMenu from './ExportMenu';
 import Markdown from './Markdown';
 import Tour from './Tour';
 import WaitlistAdmin from './WaitlistAdmin';
@@ -54,6 +56,7 @@ export default function App({ demo = false }) {
   const [viewers, setViewers] = useState(() => store.get('rewire-chat:viewers', 200));
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [exporting, setExporting] = useState(null);   // progress text while an editor export is being made
   const [menu, setMenu] = useState(false);
   const [sharing, setSharing] = useState(false);   // the share-card dialog
   const [assistantOn, setAssistantOn] = useState(false);   // open-ended questions answered from the data (backend)
@@ -308,6 +311,20 @@ export default function App({ demo = false }) {
   }, [demo]);
   const [touring, setTouring] = useState(false);
   const [waitlistOpen, setWaitlistOpen] = useState(false);   // admins: the pilot waitlist
+  // Export for a video editor: the video(s), a timeline with Rewire's notes as markers, the report and steps, zipped.
+  const exportTo = async editor => {
+    if (!insights || exporting) return;
+    setNotice(null);
+    setExporting('Preparing…');
+    try {
+      const { kept, total } = await exportForEditor(insights, editor, setExporting);
+      if (kept < total) setNotice('This analysis kept no copy of the video, so the export has the markers only. When your editor asks for the media, point it at your own file.');
+    } catch {
+      setNotice('Couldn’t make the export. Try again in a moment.');
+    } finally {
+      setExporting(null);
+    }
+  };
   const tourReady = demo && !!results && !!insights;
   useEffect(() => {
     if (!tourReady || store.get('rewire-demo:toured', false)) return undefined;
@@ -439,6 +456,7 @@ export default function App({ demo = false }) {
             <span className="head-tools">
               <button className="head-btn" onClick={() => setSharing(true)} aria-label="Share the result"><Share2 size={16} aria-hidden="true" /><span>Share</span></button>
               <button className="head-btn" onClick={() => openReport(insights)} aria-label="Open the report"><FileText size={16} aria-hidden="true" /><span>Report</span></button>
+              <ExportMenu onPick={exportTo} busy={exporting} />
             </span>
           )}
           {sideChat && (
