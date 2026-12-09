@@ -1264,3 +1264,100 @@ body:has(.stickers) { overflow-x: clip; }
   .stk-tag-body { padding: 6px 4px 7px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .stk { animation: none; transition: none; } }
+
+/* ── Hero text with objects (HeroObjects.jsx): big soft-grey words in three set lines, small tactile objects between
+   them, an italic aside under, all on a faint dot grid. ── */
+.land-hero:has(.ho-hero)::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(50% - 50vw); pointer-events: none;
+  background: radial-gradient(circle, #d6d6d6 1.1px, transparent 1.6px) center / 22px 22px;
+  -webkit-mask: radial-gradient(ellipse 55% 60% at 50% 48%, #000 20%, transparent 75%); mask: radial-gradient(ellipse 55% 60% at 50% 48%, #000 20%, transparent 75%); }
+.land .land-hero h1.ho-hero { margin: 0; max-width: none; font: 500 clamp(30px, 5.8vw, 84px)/1.13 'Inter Tight', 'Inter', system-ui, sans-serif;
+  letter-spacing: -.045em; color: #6e6e6e; text-wrap: initial; }
+.ho-line { display: block; white-space: nowrap; }
+.land .ho-aside { margin: .9em 0 0; font: normal 400 clamp(16px, 1.5vw, 20px)/1.35 'Inter Tight', 'Inter', system-ui, sans-serif; color: #8a8a8a; letter-spacing: -.01em; }
+.land-hero:has(.ho-hero) .land-ctas { margin-top: 30px; }
+
+.ho { display: inline-block; position: relative; vertical-align: -.1em; }
+/* the switch: a soft pill with a square knob that flicks across */
+.ho-switch { width: 1.32em; height: .7em; border-radius: .24em; vertical-align: -.04em;
+  background: linear-gradient(180deg, #e9eaee, #f7f7f9); box-shadow: inset 0 .02em .05em rgb(0 0 0 / .14), inset 0 -.02em .02em #fff, 0 .12em .28em -.1em rgb(0 0 0 / .22); }
+.ho-knob { position: absolute; top: .06em; left: .06em; width: .58em; height: .58em; border-radius: .18em; display: grid; place-items: center;
+  background: linear-gradient(180deg, #ffffff, #eeeef1); box-shadow: 0 .04em .08em rgb(0 0 0 / .18), 0 .12em .2em -.06em rgb(0 0 0 / .2), inset 0 -.02em .02em rgb(0 0 0 / .05);
+  color: #b4b4b8; animation: ho-flick 4.2s cubic-bezier(.5, 0, .2, 1) infinite; }
+.ho-knob svg { width: .24em; height: .24em; }
+.ho-lens { position: absolute; right: .14em; top: 50%; width: .16em; height: .16em; translate: 0 -50%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8a8a90, #1d1d22 60%); box-shadow: 0 0 0 .035em #d3d3d8; transition: opacity .3s; animation: ho-lens 4.2s step-end infinite; }
+@keyframes ho-flick { 0%, 40% { translate: 0 0; } 50%, 90% { translate: .62em 0; } 100% { translate: 0 0; } }
+@keyframes ho-lens { 0% { opacity: 1; } 45% { opacity: 0; } 95% { opacity: 1; } }
+/* the jelly: a glossy cross that sways */
+.ho-jelly { width: .95em; height: .95em; vertical-align: -.14em; filter: drop-shadow(0 .08em .12em rgb(216 50 46 / .35)); animation: ho-sway 5s ease-in-out infinite; }
+.ho-jelly svg { width: 100%; height: 100%; display: block; overflow: visible; }
+@keyframes ho-sway { 0%, 100% { rotate: -8deg; scale: 1; } 50% { rotate: 12deg; scale: 1.06; } }
+/* the clip: the demo ads in a rounded frame with a lilac glow, crossfading */
+.ho-clip { width: 1.3em; height: .82em; border-radius: .2em; overflow: hidden; vertical-align: -.06em; background: #ddd;
+  box-shadow: 0 0 0 .05em #efeaff, 0 0 0 .1em rgb(186 170 255 / .35), 0 .14em .34em -.1em rgb(70 50 150 / .45); }
+.ho-clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+.ho-clip-b { animation: ho-cross 6s ease-in-out infinite; }
+@keyframes ho-cross { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 600px) { .ho-line { white-space: normal; } .land .land-hero h1.ho-hero { font-size: clamp(28px, 8.4vw, 40px); } }
+@media (prefers-reduced-motion: reduce) { .ho-knob, .ho-lens, .ho-jelly, .ho-clip-b { animation: none; } }
+.ho-nb { white-space: nowrap; }
+
+/* ── Corner shapes (CornerShapes.jsx): big flat gradient shapes that run off the hero's edges, in place of the
+   stickers. They span the full window width behind the text. ── */
+.land-hero:has(.cs) { position: relative; }
+.cs { position: absolute; z-index: 0; inset: calc(-1 * var(--land-chrome, 67px)) calc(50% - 50vw) 0; overflow: hidden; pointer-events: none; }
+.land-hero:has(.cs) > :not(.cs) { position: relative; z-index: 1; }
+.cs-s { position: absolute; display: block; overflow: visible; }
+.cs-star  { width: clamp(150px, 20vw, 300px); left: -4%;  top: -6%;  rotate: 8deg; animation: cs-turn 30s linear infinite; }
+.cs-ast   { width: clamp(150px, 19vw, 290px); right: -3%; top: -9%;  rotate: 20deg; animation: cs-turn 40s linear infinite reverse; }
+.cs-dot   { width: clamp(130px, 15vw, 230px); left: -7%;  top: 52%; }
+.cs-heart { width: clamp(170px, 22vw, 330px); left: 22%;  bottom: -17%; rotate: -12deg; animation: cs-bob 7s ease-in-out infinite; }
+.cs-tri   { width: clamp(120px, 14vw, 210px); right: -4%; bottom: -5%; rotate: -10deg; }
+@keyframes cs-turn { to { rotate: 368deg; } }
+@keyframes cs-bob { 50% { translate: 0 -12px; } }
+@media (max-width: 600px) {
+  .cs-star { width: 120px; left: -45px; top: 90px; } .cs-ast { width: 120px; right: -50px; top: 80px; }
+  .cs-dot { width: 90px; left: -45px; top: 62%; } .cs-heart { width: 150px; left: auto; right: 10%; bottom: -60px; }
+  .cs-tri { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-s { animation: none; } }
+/* the changing words in the hero, each in its own colour */
+.ho-word { display: inline-block; }
+.ho-word .cp-ease { vertical-align: bottom; }
+.ho-word-a { color: #f08a2c; }
+.ho-word-b { color: #5b6cf0; }
+/* the hero switch is a real toggle: click to flick the knob, with a snappy overshoot and a press-in */
+.ho-switch { appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .25s; }
+.ho-switch .ho-knob { animation: none; transition: translate .32s cubic-bezier(.3, 1.6, .5, 1), scale .12s, box-shadow .12s; }
+.ho-switch .ho-knob svg { transition: color .25s, scale .3s cubic-bezier(.3, 1.6, .5, 1); }
+.ho-switch .ho-lens { animation: none; transition: opacity .2s; }
+.ho-switch[data-on] { background: linear-gradient(180deg, #ffd9a6, #ffe9c9); }
+.ho-switch[data-on] .ho-knob { translate: .62em 0; color: #f08a2c; }
+.ho-switch[data-on] .ho-knob svg { scale: 1.15; }
+.ho-switch[data-on] .ho-lens { opacity: 0; }
+.ho-switch:active .ho-knob { scale: .9 .94; box-shadow: 0 .02em .04em rgb(0 0 0 / .2); }
+.ho-switch:focus-visible { outline: 2px solid #5b6cf0; outline-offset: 3px; }
+/* a <button> takes its baseline differently from a span, so centre the switch on the lowercase letters directly */
+.land .ho-switch { vertical-align: middle; margin-top: -.08em; }
+
+/* ── Clay buttons: soft pastel plastic, each in its own colour. A gradient fill lit from above, a slightly darker rim,
+   a glossy inner highlight along the top, a shaded inner bottom, a thick coloured lip underneath and a soft tinted
+   shadow. Text and icons are the deep version of the same colour. They still press down onto their lip. ── */
+:is(.land-btn, .wl-btn)[data-tone] {
+  --top: #e6f1ff; --bot: #c6ddfd; --rim: #a6c8f5; --ink: #3a7be0; --edge: #9dbfee; --tint: 70 130 230;
+  background: linear-gradient(180deg, var(--top), var(--bot)); border: 1.5px solid var(--rim); color: var(--ink);
+  font-weight: 650; letter-spacing: -.01em; text-shadow: 0 1px 0 rgb(255 255 255 / .55);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / .9),
+    inset 0 -3px 6px rgb(var(--tint) / .18),
+    0 calc(4px + var(--lift)) 0 0 var(--edge),
+    0 calc(12px + var(--lift)) 22px -10px rgb(var(--tint) / .55); }
+:is(.land-btn, .wl-btn)[data-tone] svg { color: var(--ink); filter: drop-shadow(0 1px 0 rgb(255 255 255 / .55)); }
+:is(.land-btn, .wl-btn)[data-tone]:hover:not(:disabled) { background: linear-gradient(180deg, color-mix(in oklab, var(--top) 70%, white), var(--bot)); }
+:is(.land-btn, .wl-btn)[data-tone]:active:not(:disabled) { background: linear-gradient(180deg, var(--bot), var(--top)); --lift: -4px; transform: translateY(4px); }
+:is(.land-btn, .wl-btn)[data-tone]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[data-tone="blue"]:is(.land-btn, .wl-btn)   { --top: #e6f1ff; --bot: #c6ddfd; --rim: #a6c8f5; --ink: #2f6fd6; --edge: #9dbfee; --tint: 70 130 230; }
+[data-tone="lime"]:is(.land-btn, .wl-btn)   { --top: #f4fcc4; --bot: #dcf27c; --rim: #c2dc55; --ink: #4f8008; --edge: #b5d044; --tint: 130 170 30; }
+[data-tone="mint"]:is(.land-btn, .wl-btn)   { --top: #e0fbec; --bot: #b5efcf; --rim: #8fdcb3; --ink: #17875a; --edge: #83d0a7; --tint: 40 160 110; }
+[data-tone="orange"]:is(.land-btn, .wl-btn) { --top: #fff3da; --bot: #ffdca4; --rim: #f4c27c; --ink: #d4650f; --edge: #ebb468; --tint: 230 140 40; }
+[data-tone="purple"]:is(.land-btn, .wl-btn) { --top: #f5e9ff; --bot: #e1c9fc; --rim: #cba8f3; --ink: #8a45d6; --edge: #c09ced; --tint: 150 90 220; }

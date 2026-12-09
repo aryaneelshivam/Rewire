@@ -82,8 +82,8 @@ export default function WaitlistDialog({ open, onOpenChange }) {
             <div className="wl-done">
               <p>While you wait, the demo shows a finished analysis, with me as your guide.</p>
               <div className="wl-actions">
-                <Dialog.Close className="wl-btn">Close</Dialog.Close>
-                <a className="wl-btn primary" href="/demo">View demo<ArrowRight size={16} aria-hidden="true" /></a>
+                <Dialog.Close className="wl-btn" data-tone="lime">Close</Dialog.Close>
+                <a className="wl-btn primary" data-tone="orange" href="/demo">View demo<ArrowRight size={16} aria-hidden="true" /></a>
               </div>
             </div>
           ) : (
@@ -115,7 +115,7 @@ export default function WaitlistDialog({ open, onOpenChange }) {
                 value={form.website} onChange={set('website')} />
               {error && <p className="wl-error" role="alert">{error}</p>}
               <p className="wl-fine">We’ll only use this to contact you about the pilot.</p>
-              <button type="submit" className="wl-btn primary wl-submit" disabled={state === 'sending'}>
+              <button type="submit" className="wl-btn primary wl-submit" data-tone="blue" disabled={state === 'sending'}>
                 {state === 'sending' ? <><Loader2 size={16} className="spin" aria-hidden="true" />Joining…</> : 'Join the waitlist'}
               </button>
             </form>

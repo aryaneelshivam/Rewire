@@ -10,7 +10,9 @@ import WaitlistDialog from './WaitlistDialog';
 import LandingPreview from './LandingPreview';
 import ViewerCount from './ViewerCount';
 import PeekCorner from './PeekCorner';
-import Stickers from './Stickers';
+import CornerShapes from './CornerShapes';
+import { Switch, Jelly, Clip, CycleWord } from './HeroObjects';
+const HERO_WORDS = ['advert', 'podcast', 'video', 'song', 'audio', 'script', 'creative'];
 import { Prose, Chip, CyclingChip } from './ChipProse';
 
 // What people can bring, cycled in the hero's first chip.
@@ -115,28 +117,26 @@ export default function Landing() {
           <a href="/demo">Demo</a>
         </nav>
         <div className="land-nav-ctas">
-          <button type="button" className="land-btn small" onClick={toSignIn}><LogIn size={15} aria-hidden="true" />Sign in</button>
-          <button type="button" className="land-btn primary small" onClick={join}>Join the waitlist</button>
+          <button type="button" className="land-btn small" data-tone="mint" onClick={toSignIn}><LogIn size={15} aria-hidden="true" />Sign in</button>
+          <button type="button" className="land-btn primary small" data-tone="blue" onClick={join}>Join the waitlist</button>
         </div>
       </header>
 
       <main>
         <section className="land-hero" aria-labelledby="land-title">
-          <Stickers />
+          <CornerShapes />
           <div className="land-pitch">
-            <Prose as="h1" id="land-title" className="cp-hero">
-              {/* Fixed line breaks (three lines on wide screens, four on phones), each run kept unbroken, so as the
-                  chips grow and shrink, their lines stretch in place and no word hops to another line. */}
-              <span className="cp-seg">Show me <CyclingChip items={FORMATS} label="your advert, creative, video, audio, song, podcast or script" /></span>
-              {' '}<br className="cp-br-n" /><span className="cp-seg">and</span>{' '}<br className="cp-br-w" />
-              <span className="cp-seg">I’ll play it to</span>{' '}<br className="cp-br-n" />
-              <span className="cp-seg"><Chip icon={Users} tail=","><ViewerCount /> viewers</Chip> then</span>{' '}<br />
-              <span className="cp-seg">tell you <Chip icon={Trophy} tail=".">which cut wins</Chip></span>
-            </Prose>
+            {/* Plain grey words with small tactile objects set between them, and a quiet italic line under. */}
+            <h1 id="land-title" className="cp-hero ho-hero">
+              <span className="ho-line">Show me your <Switch /> <CycleWord words={HERO_WORDS} className="ho-word-a" /></span>{' '}
+              <span className="ho-line">I’ll play it to <Jelly /> <span className="ho-word ho-word-b"><ViewerCount /> viewers</span></span>{' '}
+              <span className="ho-line">and tell you which <span className="ho-nb">cut <Clip /> wins</span></span>
+            </h1>
+            <p className="ho-aside">and what to change, before it goes live.</p>
             <div className="land-ctas">
-              <button type="button" className="land-btn primary" onClick={join}>Join the pilot waitlist<ArrowRight size={18} aria-hidden="true" /></button>
-              <a className="land-btn" href="/demo"><PlayCircle size={18} aria-hidden="true" />View demo</a>
-              <button type="button" className="land-btn" onClick={toSignIn}><LogIn size={18} aria-hidden="true" />Sign in</button>
+              <button type="button" className="land-btn primary" data-tone="blue" onClick={join}>Join the pilot waitlist<ArrowRight size={18} aria-hidden="true" /></button>
+              <a className="land-btn" data-tone="orange" href="/demo"><PlayCircle size={18} aria-hidden="true" />View demo</a>
+              <button type="button" className="land-btn" data-tone="mint" onClick={toSignIn}><LogIn size={18} aria-hidden="true" />Sign in</button>
             </div>
             <p className="land-note">No sign-in needed for the demo. Sign in if you’ve been invited to the pilot.</p>
           </div>
@@ -178,7 +178,7 @@ export default function Landing() {
                 </div>
                 <p className="land-plan-price"><strong>{plan.price}</strong><span>{plan.note}</span></p>
                 <p className="land-plan-blurb">{plan.blurb}</p>
-                <button type="button" className={`land-btn${plan.badge ? ' primary' : ''} land-plan-cta`} onClick={join}>{plan.cta}</button>
+                <button type="button" className={`land-btn${plan.badge ? ' primary' : ''} land-plan-cta`} data-tone={{ pilot: 'blue', pro: 'orange', team: 'lime' }[plan.id] || 'purple'} onClick={join}>{plan.cta}</button>
                 <ul className="land-plan-features">
                   {plan.features.map(f => <li key={f}><Check size={16} strokeWidth={2.25} aria-hidden="true" />{f}</li>)}
                 </ul>
@@ -199,7 +199,7 @@ export default function Landing() {
                 what we build next.
               </Prose>
             </div>
-            <button type="button" className="land-btn primary" onClick={join}>Join the waitlist<ArrowRight size={18} aria-hidden="true" /></button>
+            <button type="button" className="land-btn primary" data-tone="purple" onClick={join}>Join the waitlist<ArrowRight size={18} aria-hidden="true" /></button>
           </section>
         </div>
       </main>
