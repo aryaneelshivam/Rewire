@@ -1,11 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { installTactile } from './tactile';
 import { Dialog } from '@base-ui/react/dialog';
-import { ArrowRight, PlayCircle, LogIn, X, Megaphone, AudioLines, Music, Mic, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
+import { Workflow, ArrowRight, PlayCircle, LogIn, X, Megaphone, AudioLines, Music, Mic, UploadCloud, Users, Lightbulb, Trophy, Activity, PieChart, Sparkles, MessageCircle, Share2, Check,
   Film, Timer, ArrowLeftRight, TrendingDown, FileText, Gift, Palette, Tag, Briefcase, KeyRound, Coins, Vote } from 'lucide-react';
 import SignInScreen from '@/auth/SignInScreen';
 import Peek from './Peek';
-import Mascot from './Mascot';
 import WaitlistDialog from './WaitlistDialog';
 import LandingPreview from './LandingPreview';
 import ViewerCount from './ViewerCount';
@@ -15,9 +14,9 @@ import WalkthroughVideo from './WalkthroughVideo';
 import { Switch, Jelly, Clip, CycleWord } from './HeroObjects';
 import { Words, Pop, useSpringPointer } from './HeroMotion';
 const EDITOR_MARKS = [
-  { name: 'Premiere Pro', mark: 'Pr', bg: '#00005b', fg: '#9999ff' },
-  { name: 'After Effects', mark: 'Ae', bg: '#00005b', fg: '#d291ff' },
-  { name: 'DaVinci Resolve', mark: 'Re', bg: '#1d1d1f', fg: '#ff9a3c' },
+  { name: 'Premiere Pro', logo: '/logos/premiere-pro.svg' },
+  { name: 'After Effects', logo: '/logos/after-effects.svg' },
+  { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.png' },
 ];
 const HERO_WORDS = ['advert', 'podcast', 'video', 'song', 'audio', 'script', 'creative'];
 import { Prose, Chip, CyclingChip } from './ChipProse';
@@ -118,7 +117,7 @@ export default function Landing() {
   return (
     <div className="land" ref={root}>
       <header className="land-nav">
-        <a className="land-brand" href="/" aria-label="Rewire home"><Mascot mood="idle" size={28} />rewire</a>
+        <a className="land-brand" href="/" aria-label="Rewire home"><Workflow size={24} strokeWidth={2.25} aria-hidden="true" />rewire</a>
         <nav className="land-links" aria-label="Rewire">
           <a href="#how">How it works</a>
           <a href="#walkthrough">Walkthrough</a>
@@ -154,7 +153,7 @@ export default function Landing() {
               <span className="land-editors-label">Export your analysis to</span>
               {EDITOR_MARKS.map(e => (
                 <span key={e.name} className="land-editor" aria-hidden="true">
-                  <span className="land-editor-mark" style={{ background: e.bg, color: e.fg }}>{e.mark}</span>{e.name}
+                  <img className="land-editor-mark" src={e.logo} alt="" width="24" height="24" />{e.name}
                 </span>
               ))}
             </div>

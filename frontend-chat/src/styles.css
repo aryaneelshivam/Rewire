@@ -1166,9 +1166,6 @@ p.wla-empty { display: flex; justify-content: center; align-items: center; }
   --lift: -3px; transform: translateY(3px); transition-duration: .05s; }
 .land-btn.primary:active, .wl-btn.primary:active:not(:disabled) { background: #000; }
 
-/* The sign-in form's buttons (Arc) press the same way. */
-.land-signin button[data-slot], .land-signin .auth-form button { transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), box-shadow .16s; box-shadow: 0 3px 0 0 #000; }
-.land-signin .auth-form button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 0 #000; transition-duration: .05s; }
 
 /* Chips in the sentences: they lift and their tile tips when the pointer finds them, and squash under a press. */
 .cp-chip { transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), box-shadow .22s; }
@@ -1346,7 +1343,7 @@ body:has(.stickers) { overflow-x: clip; }
 /* ── Clay buttons: soft pastel plastic, each in its own colour. A gradient fill lit from above, a slightly darker rim,
    a glossy inner highlight along the top, a shaded inner bottom, a thick coloured lip underneath and a soft tinted
    shadow. Text and icons are the deep version of the same colour. They still press down onto their lip. ── */
-:is(.land-btn, .wl-btn)[data-tone] {
+:is(.land-btn, .wl-btn, .st-clay)[data-tone] {
   --top: #e6f1ff; --bot: #c6ddfd; --rim: #a6c8f5; --ink: #3a7be0; --edge: #9dbfee; --tint: 70 130 230;
   background: linear-gradient(180deg, var(--top), var(--bot)); border: 1.5px solid var(--rim); color: var(--ink);
   font-weight: 650; letter-spacing: -.01em; text-shadow: 0 1px 0 rgb(255 255 255 / .55);
@@ -1355,15 +1352,15 @@ body:has(.stickers) { overflow-x: clip; }
     inset 0 -3px 6px rgb(var(--tint) / .18),
     0 calc(4px + var(--lift)) 0 0 var(--edge),
     0 calc(12px + var(--lift)) 22px -10px rgb(var(--tint) / .55); }
-:is(.land-btn, .wl-btn)[data-tone] svg { color: var(--ink); filter: drop-shadow(0 1px 0 rgb(255 255 255 / .55)); }
-:is(.land-btn, .wl-btn)[data-tone]:hover:not(:disabled) { background: linear-gradient(180deg, color-mix(in oklab, var(--top) 70%, white), var(--bot)); }
-:is(.land-btn, .wl-btn)[data-tone]:active:not(:disabled) { background: linear-gradient(180deg, var(--bot), var(--top)); --lift: -4px; transform: translateY(4px); }
-:is(.land-btn, .wl-btn)[data-tone]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-[data-tone="blue"]:is(.land-btn, .wl-btn)   { --top: #e6f1ff; --bot: #c6ddfd; --rim: #a6c8f5; --ink: #2f6fd6; --edge: #9dbfee; --tint: 70 130 230; }
-[data-tone="lime"]:is(.land-btn, .wl-btn)   { --top: #f4fcc4; --bot: #dcf27c; --rim: #c2dc55; --ink: #4f8008; --edge: #b5d044; --tint: 130 170 30; }
-[data-tone="mint"]:is(.land-btn, .wl-btn)   { --top: #e0fbec; --bot: #b5efcf; --rim: #8fdcb3; --ink: #17875a; --edge: #83d0a7; --tint: 40 160 110; }
-[data-tone="orange"]:is(.land-btn, .wl-btn) { --top: #fff3da; --bot: #ffdca4; --rim: #f4c27c; --ink: #d4650f; --edge: #ebb468; --tint: 230 140 40; }
-[data-tone="purple"]:is(.land-btn, .wl-btn) { --top: #f5e9ff; --bot: #e1c9fc; --rim: #cba8f3; --ink: #8a45d6; --edge: #c09ced; --tint: 150 90 220; }
+:is(.land-btn, .wl-btn, .st-clay)[data-tone] svg { color: var(--ink); filter: drop-shadow(0 1px 0 rgb(255 255 255 / .55)); }
+:is(.land-btn, .wl-btn, .st-clay)[data-tone]:hover:not(:disabled) { background: linear-gradient(180deg, color-mix(in oklab, var(--top) 70%, white), var(--bot)); }
+:is(.land-btn, .wl-btn, .st-clay)[data-tone]:active:not(:disabled) { background: linear-gradient(180deg, var(--bot), var(--top)); --lift: -4px; transform: translateY(4px); }
+:is(.land-btn, .wl-btn, .st-clay)[data-tone]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[data-tone="blue"]:is(.land-btn, .wl-btn, .st-clay)   { --top: #e6f1ff; --bot: #c6ddfd; --rim: #a6c8f5; --ink: #2f6fd6; --edge: #9dbfee; --tint: 70 130 230; }
+[data-tone="lime"]:is(.land-btn, .wl-btn, .st-clay)   { --top: #f4fcc4; --bot: #dcf27c; --rim: #c2dc55; --ink: #4f8008; --edge: #b5d044; --tint: 130 170 30; }
+[data-tone="mint"]:is(.land-btn, .wl-btn, .st-clay)   { --top: #e0fbec; --bot: #b5efcf; --rim: #8fdcb3; --ink: #17875a; --edge: #83d0a7; --tint: 40 160 110; }
+[data-tone="orange"]:is(.land-btn, .wl-btn, .st-clay) { --top: #fff3da; --bot: #ffdca4; --rim: #f4c27c; --ink: #d4650f; --edge: #ebb468; --tint: 230 140 40; }
+[data-tone="purple"]:is(.land-btn, .wl-btn, .st-clay) { --top: #f5e9ff; --bot: #e1c9fc; --rim: #cba8f3; --ink: #8a45d6; --edge: #c09ced; --tint: 150 90 220; }
 
 /* ── Hero motion (HeroMotion.jsx). Two spring curves made from a damped spring: a bouncy one for things that pop and
    a soft one for things that rise. Words rise one after another out of a blur, objects pop in with an overshoot,
@@ -1522,3 +1519,67 @@ html body .app.app [data-toggle-item][data-state="on"] [class*="_fill_"] {
 .cs { --spill: 260px; bottom: calc(-1 * var(--spill));
   --fade: linear-gradient(to bottom, #000 calc(100% - var(--spill) - 160px), rgb(0 0 0 / .45) calc(100% - var(--spill)), rgb(0 0 0 / .12) calc(100% - var(--spill) + 90px), transparent calc(100% - 60px));
   -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+
+/* ── The start screen, in the landing hero's style: the lighter Inter Tight headline with one coloured word, words
+   rising in, the corner shapes and dot grid behind, and clay buttons in pastel tones. ── */
+.start .cs { inset: 0; --spill: 0px; -webkit-mask-image: none; mask-image: none; }
+.start .cs-heart { display: none; }   /* it would sit behind the cards */
+.start::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, #d6d6d6 1.1px, transparent 1.6px) center / 22px 22px;
+  -webkit-mask: radial-gradient(ellipse 55% 55% at 50% 40%, #000 20%, transparent 75%); mask: radial-gradient(ellipse 55% 55% at 50% 40%, #000 20%, transparent 75%); }
+.start > :not(.cs) { position: relative; z-index: 1; }
+.start .start-title { font: 500 clamp(38px, 8.6vw, 84px)/1.08 'Inter Tight', 'Inter', system-ui, sans-serif; letter-spacing: -.045em; color: #6e6e6e; }
+.start .start-title > span { animation: none; }
+.start .start-title > span:first-child { font-size: .62em; color: #8a8a8a; }
+.start-word { color: #f08a2c; }
+.start-foot { font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-size: 14px; color: #8a8a8a; }
+/* the cards: white plastic, the icon tinted in the card's own colour */
+.fan-card { background: linear-gradient(180deg, #ffffff, #f6f6f6); border: 1px solid rgb(19 19 18 / .08);
+  box-shadow: inset 0 2px 1px #fff, inset 0 -3px 6px rgb(0 0 0 / .03), 0 4px 0 0 #e4e4e4, 0 22px 40px -22px rgb(0 0 0 / .3); }
+.fan-card[data-pos="1"] { background: linear-gradient(180deg, #ffffff, #f8f8f8); }
+.fan-icon[data-tone] { box-shadow: inset 0 2px 1px rgb(255 255 255 / .9), 0 2px 0 0 var(--edge); background: linear-gradient(180deg, var(--top), var(--bot)); color: var(--ink); }
+.fan-icon[data-tone="blue"]   { --top: #e6f1ff; --bot: #c6ddfd; --ink: #2f6fd6; --edge: #9dbfee; }
+.fan-icon[data-tone="orange"] { --top: #fff3da; --bot: #ffdca4; --ink: #d4650f; --edge: #ebb468; }
+.fan-icon[data-tone="purple"] { --top: #f5e9ff; --bot: #e1c9fc; --ink: #8a45d6; --edge: #c09ced; }
+.fan-go.st-clay { --lift: 0px; padding: 5px 11px; border-radius: 10px; font-size: 11.5px; }
+.fan-orb.st-clay { --lift: 0px; border: 1.5px solid var(--rim); background-clip: border-box; color: var(--ink); }
+.fan-orb.st-clay svg { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .start .hw, .start .hm-pop { animation: none; } }
+
+/* ── Sign-in dialog: its buttons in the same clay style as the landing page's. The main action (Email me a code,
+   Sign in, Open my workspace) is mint, like the Sign in buttons that open it; Continue with Google is white plastic;
+   the close button is a small white plastic disc. The Arc buttons' classes are hashed, so they're matched by part. ── */
+html body .land-signin .auth-form :is([class*="_primary_"], [class*="_secondary_"]) {
+  --lift: 0px; min-height: 50px; border-radius: 16px; font-weight: 650; letter-spacing: -.01em; text-shadow: 0 1px 0 rgb(255 255 255 / .55);
+  background: linear-gradient(180deg, var(--top), var(--bot)); border: 1.5px solid var(--rim); color: var(--ink);
+  box-shadow: inset 0 2px 1px rgb(255 255 255 / .9), inset 0 -3px 6px rgb(var(--tint) / .18),
+    0 calc(4px + var(--lift)) 0 0 var(--edge), 0 calc(12px + var(--lift)) 22px -10px rgb(var(--tint) / .5);
+  transition: box-shadow .16s, background .16s, translate .16s cubic-bezier(.3, 1.6, .5, 1); }
+html body .land-signin .auth-form [class*="_primary_"] { --top: #e0fbec; --bot: #b5efcf; --rim: #8fdcb3; --ink: #17875a; --edge: #83d0a7; --tint: 40 160 110; }
+html body .land-signin .auth-form [class*="_secondary_"] { --top: #ffffff; --bot: #f0f0f0; --rim: #dcdcdc; --ink: #1a1a1a; --edge: #d6d6d6; --tint: 0 0 0; }
+html body .land-signin .auth-form :is([class*="_primary_"], [class*="_secondary_"]):hover:not(:disabled) {
+  --lift: 1px; translate: 0 -1px; background: linear-gradient(180deg, color-mix(in oklab, var(--top) 70%, white), var(--bot)); }
+html body .land-signin .auth-form :is([class*="_primary_"], [class*="_secondary_"]):active:not(:disabled) {
+  --lift: -4px; translate: 0 4px; opacity: 1; background: linear-gradient(180deg, var(--bot), var(--top)); transition-duration: .05s; }
+html body .land-signin .auth-form :is([class*="_primary_"], [class*="_secondary_"]):disabled { opacity: .55; }
+html body .land-signin .auth-form [class*="_primary_"] :is(svg, [class*="_spinner_"]) { color: var(--ink); border-color: currentColor; }
+/* the small text links under the code field stay quiet, as on the landing page */
+html body .land-signin .auth-links [class*="_ghost_"] { border-radius: 10px; color: var(--c-text-2); }
+html body .land-signin .auth-links [class*="_ghost_"]:hover:not(:disabled) { color: var(--c-text); background: rgb(19 19 18 / .05); }
+html body .land-signin .land-signin-x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #dedede; color: #1a1a1a;
+  background: linear-gradient(180deg, #ffffff, #f0f0f0); box-shadow: inset 0 2px 1px #fff, 0 3px 0 0 #d6d6d6, 0 8px 16px -10px rgb(0 0 0 / .35);
+  transition: translate .16s cubic-bezier(.3, 1.6, .5, 1), box-shadow .16s; }
+html body .land-signin .land-signin-x:active { translate: 0 3px; box-shadow: inset 0 2px 1px #fff, 0 0 0 0 #d6d6d6; }
+/* the email and code fields match the dialog's rounder shapes */
+html body .land-signin .auth-form input { border-radius: 14px; }
+/* the code field reads as a code: large, centred, spaced digits */
+html body .land-signin .auth-form input[autocomplete="one-time-code"] { height: 58px; text-align: center; font: 600 26px/1 'Inter Tight', 'Inter', system-ui, sans-serif;
+  letter-spacing: .5em; text-indent: .5em; font-variant-numeric: tabular-nums; }
+html body .land-signin .auth-form input[autocomplete="one-time-code"]::placeholder { letter-spacing: .5em; color: #c9c9c9; }
+
+/* The editors' own app icons (public/logos), in place of lettered badges. */
+img.land-editor-mark { display: block; width: 24px; height: 24px; object-fit: contain; background: none; box-shadow: none; border-radius: 0; }
+img.export-badge { display: block; width: 34px; height: 34px; object-fit: contain; background: none; box-shadow: none; border-radius: 0; }
+/* The editor row: just the logos and names, no pill around each. */
+.land-editor { height: auto; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+.land-editors { gap: 8px 22px; }

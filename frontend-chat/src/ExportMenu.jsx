@@ -3,11 +3,11 @@ import { Menu } from '@base-ui/react/menu';
 import { Download, ChevronDown, Loader2 } from 'lucide-react';
 import { EDITORS } from './premiere';
 
-// A small coloured badge per editor, in each app's own colours, so the list reads at a glance.
-const BADGE = {
-  premiere: { text: 'Pr', bg: '#00005b', fg: '#9999ff' },
-  resolve: { text: 'Re', bg: '#1d1d1f', fg: '#ff9a3c' },
-  aftereffects: { text: 'Ae', bg: '#00005b', fg: '#d291ff' },
+// Each editor's own app icon (public/logos).
+const LOGO = {
+  premiere: '/logos/premiere-pro.svg',
+  resolve: '/logos/davinci-resolve.png',
+  aftereffects: '/logos/after-effects.svg',
 };
 
 /**
@@ -29,7 +29,7 @@ export default function ExportMenu({ onPick, busy }) {
             <p className="export-head">Open in your editor, with Rewire’s notes as timeline markers</p>
             {Object.entries(EDITORS).map(([key, e]) => (
               <Menu.Item key={key} className="export-item" onClick={() => onPick(key)}>
-                <span className="export-badge" style={{ background: BADGE[key].bg, color: BADGE[key].fg }} aria-hidden="true">{BADGE[key].text}</span>
+                <img className="export-badge" src={LOGO[key]} alt="" width="34" height="34" />
                 <span className="export-text">
                   <strong>{e.name}</strong>
                   <span>{e.via ? `Through ${e.via}` : 'Timeline with markers'}</span>
