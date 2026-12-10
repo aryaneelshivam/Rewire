@@ -1583,3 +1583,10 @@ img.export-badge { display: block; width: 34px; height: 34px; object-fit: contai
 /* The editor row: just the logos and names, no pill around each. */
 .land-editor { height: auto; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
 .land-editors { gap: 8px 22px; }
+
+/* Export menu: video and audio editor groups */
+.export-menu { max-height: min(560px, calc(100vh - 80px)); overflow-y: auto; }
+.export-group + .export-group { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgb(19 19 18 / .07); }
+.export-group-label { margin: 6px 10px 2px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c-text-3, #8a8a8a); }
+.export-badge-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(#fff, #f0f0f0);
+  box-shadow: inset 0 0 0 1px #dcdcdc, 0 1px 0 #d6d6d6; color: #1a1a1a; flex: none; }

@@ -17,6 +17,8 @@ const EDITOR_MARKS = [
   { name: 'Premiere Pro', logo: '/logos/premiere-pro.svg' },
   { name: 'After Effects', logo: '/logos/after-effects.svg' },
   { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.png' },
+  { name: 'Audition', logo: '/logos/audition.svg' },
+  { name: 'Audacity', logo: '/logos/audacity.svg' },
 ];
 const HERO_WORDS = ['advert', 'podcast', 'video', 'song', 'audio', 'script', 'creative'];
 import { Prose, Chip, CyclingChip } from './ChipProse';

@@ -311,7 +311,7 @@ export default function App({ demo = false }) {
   }, [demo]);
   const [touring, setTouring] = useState(false);
   const [waitlistOpen, setWaitlistOpen] = useState(false);   // admins: the pilot waitlist
-  // Export for a video editor: the video(s), a timeline with Rewire's notes as markers, the report and steps, zipped.
+  // Export for an editor: the media, Rewire's notes as markers in that editor's format, the report and steps, zipped.
   const exportTo = async editor => {
     if (!insights || exporting) return;
     setNotice(null);
@@ -456,7 +456,7 @@ export default function App({ demo = false }) {
             <span className="head-tools">
               <button className="head-btn" onClick={() => setSharing(true)} aria-label="Share the result"><Share2 size={16} aria-hidden="true" /><span>Share</span></button>
               <button className="head-btn" onClick={() => openReport(insights)} aria-label="Open the report"><FileText size={16} aria-hidden="true" /><span>Report</span></button>
-              <ExportMenu onPick={exportTo} busy={exporting} />
+              <ExportMenu onPick={exportTo} busy={exporting} medium={insights?.medium} />
             </span>
           )}
           {sideChat && (
